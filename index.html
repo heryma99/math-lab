@@ -216,6 +216,20 @@ input,select,textarea{font-family:inherit;font-size:17px;color:var(--ink)}
   .qtext{font-size:17px}
 }
 @media(min-width:641px){ .numpad{max-width:320px;margin-left:auto;margin-right:auto} }
+.spk{min-width:44px;min-height:44px;width:44px;height:44px;border:1.5px solid var(--bd);border-radius:12px;background:var(--card);color:var(--pri);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;transition:.15s;padding:0}
+.spk:active{transform:scale(.92);background:var(--pri-l)}
+.mgrp{margin:16px 0}
+.mgrp h4{margin:0 0 10px;font-size:14px}
+.mlist{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mitem{background:var(--card);border:1.5px solid var(--bd);border-radius:14px;padding:12px;cursor:pointer;text-align:left}
+.mitem.ok{border-color:#86E0A6;background:#F2FCF5}
+.mitem .mt{font-weight:700;font-size:14px;display:flex;align-items:center;gap:4px}
+.mitem .ms{font-size:12px;color:#6B7A99;margin-top:3px}
+.mwhy{background:#FFF8E9;border:1.5px solid #FBE3A8;border-radius:14px;padding:14px;margin-top:14px}
+.mwhy .lbl{display:block;color:#B7791F;font-weight:800;margin-bottom:6px;font-size:13px}
+.msol{background:var(--ok-l);border:1.5px solid #BEE9CD;border-radius:14px;padding:14px;margin-top:12px}
+.msol .lbl{display:block;color:#15803D;font-weight:800;margin-bottom:6px;font-size:13px}
+@media(max-width:560px){.mlist{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -267,7 +281,8 @@ const IC = {
   gift:'<rect x="3" y="8.5" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12.5h18M12 8.5V20.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5S10.5 3.5 8 4.2s-1 4.3 4 4.3zM12 8.5S13.5 3.5 16 4.2s1 4.3-4 4.3z" fill="none" stroke="currentColor" stroke-width="1.6"/>',
   gear:'<circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.6v2.6M12 18.8v2.6M21.4 12h-2.6M5.2 12H2.6M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8M18.6 18.6l-1.8-1.8M7.2 7.2L5.4 5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   clock:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5.3l3.4 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
-  arrow:'<path d="M4 12h15m0 0l-5-5m5 5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+  arrow:'<path d="M4 12h15m0 0l-5-5m5 5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  spk:'<path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M15.5 9.2a3.6 3.6 0 010 5.6M18 7a6.5 6.5 0 010 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'
 };
 function ic(n,s,c){return '<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="'+(c||'currentColor')+'" style="flex:0 0 auto">'+IC[n]+'</svg>';}
 function icl(n,s,c){return '<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" style="color:'+(c||'currentColor')+';flex:0 0 auto">'+IC[n]+'</svg>';}
@@ -282,6 +297,25 @@ const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function toast(m,ms){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),ms||1600);}
+function readAloud(text){
+  if(!('speechSynthesis' in window)){ toast('这个设备暂时不支持语音朗读'); return; }
+  try{
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='zh-CN'; u.rate=0.95; u.pitch=1;
+    const vs=window.speechSynthesis.getVoices()||[];
+    const zh=vs.find(v=>/zh|Chinese|中文|Yue|Hakka/i.test(v.lang+' '+v.name));
+    if(zh) u.voice=zh;
+    window.speechSynthesis.speak(u);
+  }catch(e){ toast('语音朗读暂时用不了'); }
+}
+function readQ(){
+  const q=QZ&&QZ.list&&QZ.list[QZ.i]; if(!q) return;
+  let t=q.q.replace(/\n/g,' ').replace(/<[^>]+>/g,'');
+  if(q.type==='choice'&&q.opts) t+='。选项：'+q.opts.map((o,i)=>['A','B','C','D'][i]+' '+o).join('，');
+  readAloud(t);
+}
+function readText(t){ readAloud(String(t==null?'':t).replace(/<[^>]+>/g,'')); }
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
 /* ==========================================================
@@ -430,6 +464,36 @@ const Q_GEO=[
  h1:'水为什么会升高？因为石头"抢占"了水的位置。',
  h2:'上升的那一层水的体积，就等于石头的体积。',
  sol:'20×10×3 = <b>600</b> 立方厘米。<br><b>排水法：不规则物体体积 = 上升部分水的体积 = 底面积 × 上升高度。</b>（阿基米德两千年前就用这招了。）'}
+,{id:'g15',cat:'geo',tag:'三视图',lv:2,q:'如图，4 个同样大小的正方体堆成一个 L 形。从正前方看过去，你看到的是几列？',type:'choice',opts:['1 列','2 列','3 列','4 列'],ans:1,
+ svg:'<svg width="200" height="170" viewBox="0 0 200 170"><g fill="#DCE4FF" stroke="#4F6EF7" stroke-width="2"><rect x="40" y="20" width="58" height="58" rx="6"/><rect x="40" y="90" width="58" height="58" rx="6"/><rect x="110" y="90" width="58" height="58" rx="6"/></g><text x="100" y="165" font-size="12" text-anchor="middle" fill="#6B7A99">4 个正方体堆成的 L 形</text></svg>',
+ h1:'从正前方看，挡在后面的看得见吗？只看最前面的"轮廓"。',
+ h2:'左边那摞上下 2 个，右边那摞 1 个 —— 轮廓就是两列（一高 2、一高 1）。',
+ sol:'从前面看，轮廓是 <b>2 列</b>（左边高 2 格、右边高 1 格）。<br><b>三视图核心：只看最前面那层的形状，被挡住的都不算。</b>这就是初中"视图"的雏形。'}
+,{id:'g16',cat:'geo',tag:'展开图·对面',lv:3,q:'下面是一张正方体纸盒的展开图，A 面的对面是哪一个面？',type:'choice',opts:['B','C','D','E','F'],ans:4,
+ svg:'<svg width="220" height="250" viewBox="0 0 220 250"><g fill="#FFF1E6" stroke="#F97316" stroke-width="2"><rect x="88" y="18" width="44" height="44" rx="5"/><rect x="38" y="72" width="44" height="44" rx="5"/><rect x="88" y="72" width="44" height="44" rx="5"/><rect x="138" y="72" width="44" height="44" rx="5"/><rect x="88" y="126" width="44" height="44" rx="5"/><rect x="88" y="180" width="44" height="44" rx="5"/></g><text x="110" y="46" font-size="18" text-anchor="middle" fill="#17224D" font-weight="700">A</text><text x="60" y="100" font-size="18" text-anchor="middle" fill="#17224D" font-weight="700">B</text><text x="110" y="100" font-size="18" text-anchor="middle" fill="#17224D" font-weight="700">C</text><text x="160" y="100" font-size="18" text-anchor="middle" fill="#17224D" font-weight="700">D</text><text x="110" y="154" font-size="18" text-anchor="middle" fill="#17224D" font-weight="700">E</text><text x="110" y="208" font-size="18" text-anchor="middle" fill="#17224D" font-weight="700">F</text></svg>',
+ h1:'想象把它折起来：中间那块 C 是最后面的面。',
+ h2:'A 在最上、F 在最下（挂在 E 下面），上下相对 → A 的对面是 F。',
+ sol:'折好后 A 在上、F 在下，<b>A 的对面是 F</b>。<br>速记展开图：<b>相对的面永远不相邻</b>；上下、左右、前后各是一对对面。'}
+,{id:'g17',cat:'geo',tag:'截面',lv:2,q:'把一个圆柱平行于底面横着切开，截面是什么形状？',type:'choice',opts:['圆','长方形','三角形'],ans:0,
+ svg:'<svg width="180" height="170" viewBox="0 0 180 170"><ellipse cx="90" cy="40" rx="50" ry="14" fill="#DCE4FF" stroke="#4F6EF7" stroke-width="2"/><path d="M40 40 V130 A50 14 0 0 0 140 130 V40" fill="#EAF0FF" stroke="#4F6EF7" stroke-width="2"/><ellipse cx="90" cy="130" rx="50" ry="14" fill="#DCE4FF" stroke="#4F6EF7" stroke-width="2"/><line x1="40" y1="85" x2="140" y2="85" stroke="#F97316" stroke-width="2.4" stroke-dasharray="5 4"/><text x="148" y="89" font-size="12" fill="#F97316">切面</text></svg>',
+ h1:'切面方向是"横着"、和底面平行。',
+ h2:'横切得到的形状和底面一模一样。',
+ sol:'平行于底面切，截面和底面一样，是 <b>圆</b>。<br><b>圆柱：横切=圆，竖着过轴切=长方形。</b>这叫"截面"，是初中立体的基本功。'}
+,{id:'g18',cat:'geo',tag:'对称轴',lv:1,q:'一个正五边形，一共有几条对称轴？',type:'input',ans:'5',
+ svg:'<svg width="170" height="170" viewBox="0 0 170 170"><polygon points="85,20 150,70 125,145 45,145 20,70" fill="#FFF1E6" stroke="#F97316" stroke-width="2"/><g stroke="#9AA7C7" stroke-width="1.4" stroke-dasharray="4 3"><line x1="85" y1="20" x2="85" y2="88"/><line x1="150" y1="70" x2="70" y2="105"/><line x1="125" y1="145" x2="85" y2="82"/><line x1="45" y1="145" x2="100" y2="105"/><line x1="20" y1="70" x2="100" y2="100"/></g></svg>',
+ h1:'对称轴就是"对折后两边完全重合"的那条线。',
+ h2:'正几边形就有几条对称轴，每条都过一个顶点和对边中点。',
+ sol:'正五边形有 <b>5</b> 条对称轴。<br>规律：<b>正 n 边形有 n 条对称轴</b>（正三角形3、正方形4、正五边形5……）；圆有无数条。'}
+,{id:'g19',cat:'geo',tag:'中心对称',lv:2,q:'平行四边形是中心对称图形吗？（绕中心点转 180° 能和自身重合吗）',type:'choice',opts:['是','不是'],ans:0,
+ svg:'<svg width="190" height="140" viewBox="0 0 190 140"><polygon points="50,40 150,40 120,100 20,100" fill="#EAF0FF" stroke="#4F6EF7" stroke-width="2"/><circle cx="85" cy="70" r="4" fill="#E11D48"/><path d="M150 30 A14 14 0 1 1 140 46" fill="none" stroke="#F97316" stroke-width="2"/><text x="158" y="34" font-size="12" fill="#F97316">180°</text></svg>',
+ h1:'中心对称 = 绕一个中心点转半圈（180°），图形能原样落回自己。',
+ h2:'平行四边形对角线交点就是那个中心，转 180° 后顶点互换位置。',
+ sol:'<b>是</b>中心对称图形。<br>平行四边形、圆、正方形、线段都是中心对称；而等腰三角形、正三角形只是轴对称，不是中心对称。'}
+,{id:'g20',cat:'geo',tag:'侧面展开',lv:2,q:'把一个圆柱的侧面剪开并铺平，得到的图形是？',type:'choice',opts:['圆','长方形','三角形'],ans:1,
+ svg:'<svg width="220" height="150" viewBox="0 0 220 150"><ellipse cx="55" cy="40" rx="34" ry="10" fill="#DCE4FF" stroke="#4F6EF7" stroke-width="2"/><path d="M21 40 V120 A34 10 0 0 0 89 120 V40" fill="#EAF0FF" stroke="#4F6EF7" stroke-width="2"/><ellipse cx="55" cy="120" rx="34" ry="10" fill="#DCE4FF" stroke="#4F6EF7" stroke-width="2"/><rect x="120" y="35" width="80" height="90" rx="4" fill="#FFF1E6" stroke="#F97316" stroke-width="2"/><text x="160" y="84" font-size="11" text-anchor="middle" fill="#F97316">长=底面周长</text><text x="160" y="103" font-size="11" text-anchor="middle" fill="#F97316">高=圆柱高</text></svg>',
+ h1:'把"筒"沿一条竖线剪开、摊平，就变成一个平面图形。',
+ h2:'摊平后，圆柱的高变成矩形的"宽"，底面周长变成矩形的"长"。',
+ sol:'侧面展开是 <b>长方形</b>（底面周长 × 高）。<br>这条规律初中算圆柱侧面积、表面积全靠它：<b>S侧 = 2πr × h</b>。'}
 ];
 
 /* --- 模块3：推理闯关 --- */
@@ -619,6 +683,120 @@ BRIDGES.forEach(b=>b.qs.forEach(q=>ALLQ[q.id]=q));
 const CATQ={rule:Q_RULE,geo:Q_GEO,logic:Q_LOGIC,bridge:BRIDGES.flatMap(b=>b.qs)};
 const CATNAME={calc:'速算',rule:'找规律',geo:'图形空间',logic:'推理闯关',bridge:'初中先修'};
 
+/* ==========================================================
+   母题馆：小学 + 初中 核心母题 / 重点题 / 母题 + 原理讲解
+   目标：让孩子看懂"为什么"，能自学、能自己生出同类题
+   每题：id / stage / topic / title / q / why(原理) / sol(解法)
+        / svg(可选) / variants(举一反三，可选)
+   ========================================================== */
+const MUTI=[
+ /* ---------- 小学核心母题 ---------- */
+ {id:'m-x1',stage:'小学',topic:'速算·凑整',title:'凑整速算（198+47）',
+  q:'计算：198 + 47 = ？',
+  why:'原理：加法的"凑整"思想——把接近整十整百的数先补成整十整百，算完再把多补的减回去。这样心算又快又不容易错。',
+  sol:'198 + 47 = (200 - 2) + 47 = 200 + 47 - 2 = 247 - 2 = <b>245</b>。<br>口诀：<b>看谁接近整十整百，先把"零头"借过来，最后还回去。</b>'},
+ {id:'m-x2',stage:'小学',topic:'速算·乘11',title:'两位数 × 11（34×11）',
+  q:'快速算出：34 × 11 = ？',
+  why:'原理：11 = 10 + 1，所以 34×11 = 34×10 + 34×1。两位数×11 有个"两头一拉、中间一加"的窍门。',
+  sol:'34 × 11：两头 3 和 4 拉开，中间放 3+4=7 → <b>374</b>。<br>若中间满十（如 78×11 → 7_(15)_8），向百位进一：7+1=8、中间留 5 → 858。'},
+ {id:'m-x3',stage:'小学',topic:'速算·尾数5平方',title:'尾数 5 的平方（35²）',
+  q:'25² = ？ 35² = ？ 不用笔算，怎么秒出？',
+  why:'原理：任何尾数 5 的平方都可拆成 (10a+5)² = 100a(a+1) + 25，所以只要算"十位数字 × (它+1)"再接 25。',
+  sol:'35²：十位是 3，3×4=12，接 25 → <b>1225</b>。<br>25²：2×3=6 → <b>625</b>。通用：<b>(10a+5)² = a(a+1) 后面写 25</b>。'},
+ {id:'m-x4',stage:'小学',topic:'速算·分配律',title:'乘法分配律（99×36）',
+  q:'99 × 36 怎么算最快？',
+  why:'原理：乘法分配律 a(b+c)=ab+ac。看到 99、101 这种"贴着整百"的数，就拆成 100-1 或 100+1。',
+  sol:'99×36 = (100-1)×36 = 3600 - 36 = <b>3564</b>。<br>同理 101×36 = 3600+36 = 3636。'},
+ {id:'m-x5',stage:'小学',topic:'植树·间隔',title:'植树问题（段数与棵数）',
+  q:'一条 100 米的小路，每隔 10 米种一棵树，两端都种，一共要种多少棵？',
+  why:'原理：植树问题的核心是"间隔数"和"棵数"的关系。段数 = 总长 ÷ 间距；两端都种时，棵数 = 段数 + 1。',
+  sol:'段数 = 100 ÷ 10 = 10 段。<br>两端都种：棵数 = 10 + 1 = <b>11</b> 棵。<br>三句话：<b>两端都种=段+1；只种一端=段；两端都不种=段-1。</b>',
+  variants:[{q:'80 米小路每隔 8 米种一棵，两端都种，几棵？',ans:'11'},{q:'50 米每隔 5 米种，只种一端，几棵？',ans:'10'}]},
+ {id:'m-x6',stage:'小学',topic:'和差问题',title:'和差（甲乙共100，甲多20）',
+  q:'甲乙两人共有 100 元，甲比乙多 20 元。甲乙各有多少元？',
+  why:'原理：和差问题用"线段图"一眼看穿——给少的补上差，两人就一样多；或从多的里减掉差。',
+  sol:'补：给乙补 20 元，两人都变甲的钱，总和 120，甲 = 120÷2 = 60，乙 = 40。<br>减：从甲减 20，两人都变乙的钱，总和 80，乙 = 40，甲 = 60。<br>公式：<b>大=(和+差)÷2，小=(和-差)÷2</b>。'},
+ {id:'m-x7',stage:'小学',topic:'鸡兔同笼',title:'鸡兔同笼（假设法）',
+  q:'笼子里鸡和兔共 8 只，脚共 26 只。鸡、兔各几只？',
+  why:'原理：假设法（抬脚法）。先假设全是鸡，算出的脚数比实际少，少的每只就是一只兔比鸡多的 2 只脚。',
+  sol:'假设全鸡：8×2 = 16 只脚。实际 26，少了 10 只。<br>每把一只鸡换成兔，脚多 2 只 → 兔 = 10÷2 = <b>5</b> 只，鸡 = 8-5 = <b>3</b> 只。<br>验算：3×2+5×4 = 6+20 = 26 ✓。'},
+ {id:'m-x8',stage:'小学',topic:'等差求和',title:'高斯求和（1加到100）',
+  q:'1 + 2 + 3 + … + 100 等于多少？（高斯法）',
+  why:'原理：等差数列首尾配对，每对和相等。1+100=101，2+99=101……共 50 对。',
+  sol:'和 = (首项+末项) × 项数 ÷ 2 = (1+100)×100÷2 = 101×50 = <b>5050</b>。<br>公式：<b>S = (a₁+aₙ)×n÷2</b>。'},
+ {id:'m-x9',stage:'小学',topic:'归一问题',title:'归一（单一量）',
+  q:'3 台机器 2 小时生产 120 个零件。照这样，5 台机器 4 小时能生产多少个？',
+  why:'原理：归一问题先求"单一量"（1 台 1 小时产多少），再按新条件放大。',
+  sol:'1 台 1 小时 = 120 ÷ 3 ÷ 2 = 20 个。<br>5 台 4 小时 = 20 × 5 × 4 = <b>400</b> 个。'},
+ {id:'m-x10',stage:'小学',topic:'周期问题',title:'周期（第28个什么色）',
+  q:'一串灯笼按"红、黄、蓝"循环排列。第 28 个灯笼是什么颜色？',
+  why:'原理：周期问题用"除法看余数"。周期长 3，用位置 ÷ 3，余数对应周期里的第几个（余1=红，余2=黄，整除=蓝）。',
+  sol:'28 ÷ 3 = 9 余 1 → 对应周期第 1 个 = <b>红色</b>。<br>口诀：<b>位置 ÷ 周期长，看余数定位置；整除就是最后一个。</b>'},
+
+ /* ---------- 初中核心母题（重原理，可自学） ---------- */
+ {id:'m-c1',stage:'初中',topic:'有理数·负数',title:'负数与数轴（谁最冷）',
+  q:'北京 -5℃，上海 3℃，哈尔滨 -12℃。哪个城市最冷？把它们标在数轴上比一比。',
+  why:'原理：负数表示"比 0 还少"。在数轴上，越往左越小。比较温度就是比数的大小。',
+  sol:'-12 < -5 < 3，所以 <b>哈尔滨最冷</b>。<br>要点：① 负数带"-"号，绝对值越大反而越小；② <b>数轴上右边的数总比左边大</b>。',
+  svg:'<svg width="300" height="80" viewBox="0 0 300 80"><line x1="15" y1="50" x2="290" y2="50" stroke="#17224D" stroke-width="2"/><text x="60" y="42" font-size="11" text-anchor="middle" fill="#E11D48">-12</text><line x1="60" y1="44" x2="60" y2="56" stroke="#E11D48" stroke-width="2"/><text x="155" y="42" font-size="11" text-anchor="middle" fill="#F97316">-5</text><line x1="155" y1="44" x2="155" y2="56" stroke="#F97316" stroke-width="2"/><text x="222" y="42" font-size="11" text-anchor="middle" fill="#6B7A99">0</text><line x1="222" y1="44" x2="222" y2="56" stroke="#6B7A99" stroke-width="2"/><text x="263" y="42" font-size="11" text-anchor="middle" fill="#4F6EF7">3</text><line x1="263" y1="44" x2="263" y2="56" stroke="#4F6EF7" stroke-width="2"/><text x="15" y="72" font-size="10" fill="#6B7A99">越往左越小（最冷）</text></svg>'},
+ {id:'m-c2',stage:'初中',topic:'有理数·加减',title:'有理数加减（数轴上的移动）',
+  q:'计算：-3 + 5 = ？  -3 - 5 = ？',
+  why:'原理：有理数加减可看成"数轴上的移动"——加正数向右走，减正数向左走；减一个数等于加它的相反数。',
+  sol:'-3 + 5：从 -3 向右走 5 格 → <b>2</b>。<br>-3 - 5：从 -3 向左走 5 格 → <b>-8</b>。<br>口诀：<b>同号相加取同号、绝对值相加；异号相加取大号、绝对值相减；减一个数 = 加它的相反数。</b>'},
+ {id:'m-c3',stage:'初中',topic:'代数式',title:'代数式求值（a=2,b=3）',
+  q:'当 a=2，b=3 时，求 3a + 2b - 1 的值。',
+  why:'原理：字母表示数后，"求值"就是代入数字、按运算顺序算。这是从算术走向代数的关键一步。',
+  sol:'3×2 + 2×3 - 1 = 6 + 6 - 1 = <b>11</b>。<br>步骤：① 抄式子 ② 把字母换成数字 ③ 先乘除后加减。'},
+ {id:'m-c4',stage:'初中',topic:'一元一次方程',title:'一元一次方程（相遇问题）',
+  q:'甲乙相距 240 千米，相向而行，甲每时 50 千米、乙每时 70 千米。几小时相遇？',
+  why:'原理：相遇问题用"路程和 = 速度和 × 时间"。设时间为 x，列方程：50x + 70x = 240。',
+  sol:'50x+70x=240 → 120x=240 → <b>x=2</b> 小时。<br>列方程三步：① 设未知数 ② 找等量关系 ③ 列式求解。方程就是"用字母当未知的小兵，让它帮你算"。',
+  variants:[{q:'甲乙相距 300 千米，甲每时 60、乙每时 40，几小时相遇？',ans:'3'},{q:'相距 240，甲 50 乙 70，若同向而行(甲在后追乙)，几小时追上？',ans:'追及'}]},
+ {id:'m-c5',stage:'初中',topic:'等式性质',title:'解方程（为什么移项）',
+  q:'解方程 2x + 3 = 11，第一步为什么要"两边都减 3"？',
+  why:'原理：等式像天平，两边同加同减同乘同除（非零）仍相等。目标是把 x 单独留在左边，所以逆向"去掉"它旁边的数。',
+  sol:'2x+3=11 → 两边减 3：2x=8 → 两边÷2：<b>x=4</b>。<br>核心：<b>移项变号</b>（从等号一边移到另一边，加减要变号）本质是等式性质。'},
+ {id:'m-c6',stage:'初中',topic:'比与比例',title:'比例尺（图上2厘米=？）',
+  q:'地图比例尺 1:1000，图上 2 厘米代表实际多少米？',
+  why:'原理：比例尺 = 图上距离∶实际距离。比和比例把"放大缩小"说清楚，是函数和数据图的雏形。',
+  sol:'实际 = 图上 × 1000 = 2×1000 = 2000 厘米 = <b>20 米</b>。<br>要点：<b>比例尺是无单位比</b>；放大用后项 1，缩小用前项 1。'},
+ {id:'m-c7',stage:'初中',topic:'一次函数',title:'一次函数 y=2x+1',
+  q:'函数 y = 2x + 1，当 x=0、1、2 时 y 各是多少？它的图像是什么线？',
+  why:'原理：一次函数 y=kx+b 里，k 是斜率（斜不斜）、b 是截距（和 y 轴交点）。给 x 就能算出 y，连起来就是一条直线。',
+  sol:'x=0→y=1；x=1→y=3；x=2→y=5。图像是 <b>一条直线</b>。<br>记住：<b>k>0 上升、k<0 下降；b 是直线与 y 轴交点的纵坐标。</b>'},
+ {id:'m-c8',stage:'初中',topic:'函数图象',title:'s-t 图（为什么是直线）',
+  q:'小明匀速步行，路程-时间图（s-t）是一条过原点的直线。为什么是直线而不是曲线？',
+  why:'原理：匀速 = 速度不变 = 单位时间走的路程一样，所以 s 和 t 成正比例关系，图像是直线（斜率就是速度）。',
+  sol:'匀速时 s = v·t，是一次函数 → <b>直线</b>。<br>越陡说明速度越快（斜率大）；水平线表示停着没动。'},
+ {id:'m-c9',stage:'初中',topic:'线段·中点',title:'线段中点（NB多长）',
+  q:'线段 AB 长 12 厘米，M 是中点，N 在 AM 上且 AN=3 厘米。NB 长多少？',
+  why:'原理：中点把线段平分成两段相等。先算一半，再按已知分段加减。',
+  sol:'AM = MB = 6 厘米。NB = NM + MB = (6-3) + 6 = <b>9</b> 厘米。<br>偷懒法：NB = AB - AN = 12 - 3 = 9。中点的本质就是"÷2"。'},
+ {id:'m-c10',stage:'初中',topic:'三角形',title:'三角形内角和（第三角）',
+  q:'一个三角形两个角是 45° 和 60°，第三个角多少度？它是什么三角形？',
+  why:'原理：任意三角形内角和恒为 180°（把三个角剪下来能拼成平角）。这是初中几何的基石。',
+  sol:'180 - 45 - 60 = <b>75</b>°。三个角都 < 90°，是 <b>锐角三角形</b>。<br>推论：直角三角形两锐角互余；等腰三角形两底角相等。'},
+ {id:'m-c11',stage:'初中',topic:'平行线拐点',title:'平行线拐点模型',
+  q:'如图，l₁∥l₂，一个角 30°、另一个 50°，中间的"拐角"是多少度？',
+  why:'原理：平行线被折线截时，用"拐点"作辅助线构造同位角/内错角，把分散的角拼成和或差。',
+  sol:'过拐点作 l₁ 的平行线，把拐角拆成 30°+50°= <b>80°</b>。<br>口诀：<b>见平行线，过拐点作平行线，角就"搬家"到一处相加。</b>',
+  svg:'<svg width="260" height="120" viewBox="0 0 260 120"><line x1="20" y1="30" x2="240" y2="30" stroke="#4F6EF7" stroke-width="2"/><line x1="20" y1="90" x2="240" y2="90" stroke="#4F6EF7" stroke-width="2"/><path d="M40 30 L130 70 L210 30" fill="none" stroke="#F97316" stroke-width="2.4" stroke-linejoin="round"/><text x="55" y="40" font-size="12" fill="#E11D48">30°</text><text x="180" y="40" font-size="12" fill="#E11D48">50°</text><text x="135" y="95" font-size="13" font-weight="700" fill="#B7791F">拐角 = 80°</text></svg>'},
+ {id:'m-c12',stage:'初中',topic:'勾股定理',title:'勾股定理（3-4-5）',
+  q:'直角三角形两直角边 3 和 4，斜边多长？',
+  why:'原理：勾股定理 a²+b²=c² 是几何与代数的桥。它是测量、导航、工程的基础。',
+  sol:'3²+4² = 9+16 = 25 = 5² → 斜边 = <b>5</b>。<br>常见勾股数：<b>3-4-5、5-12-13、6-8-10、8-15-17</b>。',
+  variants:[{q:'直角边 5 和 12，斜边？',ans:'13'},{q:'直角边 6 和 8，斜边？',ans:'10'}]},
+ {id:'m-c13',stage:'初中',topic:'统计',title:'平均数（缺哪项）',
+  q:'小明四次测验：80、90、85、？，平均 87。第四次多少分？',
+  why:'原理：平均数 = 总和 ÷ 次数。已知平均就能反推总和，再求缺的项。',
+  sol:'总分 = 87×4 = 348。前三次 80+90+85=255。第四次 = 348-255 = <b>93</b>。<br>平均数反映的是"一般水平"，不代表每个人。'},
+ {id:'m-c14',stage:'初中',topic:'方程应用',title:'利润问题（标价多少）',
+  q:'一件商品进价 60 元，打八折出售后仍赚 20%。标价是多少？',
+  why:'原理：利润问题核心关系：售价 - 进价 = 利润；利润率 = 利润 ÷ 进价。用方程把文字翻成算式。',
+  sol:'设标价 x。八折售价 0.8x。利润 = 0.8x - 60。利润率 20% → (0.8x-60)/60 = 0.2 → 0.8x-60=12 → 0.8x=72 → <b>x=90</b> 元。'}
+];
+let MU=null;
+
 /* ---------------- 数独关卡（4×4） ---------------- */
 const SUDOKU=[
  {p:[1,0,0,4, 0,4,1,0, 0,1,4,0, 4,0,0,1], s:[1,2,3,4, 3,4,1,2, 2,1,4,3, 4,3,2,1]},
@@ -633,7 +811,7 @@ const DEF=()=>({
   v:1, kid:'小朋友', pin:'', points:120,
   goals:{calc:12,rule:2,geo:2,logic:2,bridge:1},
   daily:{}, tasks:[], wrong:[], rewards:[], redeems:[],
-  done:{}, log:[], streakDays:3, lastDay:'', backupTip:0, seeded:true
+  done:{}, log:[], streakDays:3, lastDay:'', backupTip:0, mastered:{}, seeded:true
 });
 let S=DEF(), MODE='kid', PAGE='home', PARENT_OK=false;
 
@@ -764,6 +942,7 @@ function renderKid(){
   if(PAGE==='bridge') return pageBridge();
   if(PAGE==='wrong')  return pageWrong();
   if(PAGE==='me')     return pageMe();
+  if(PAGE==='mother') return pageMother();
   pageHome();
 }
 
@@ -816,6 +995,13 @@ function pageHome(){
     '<p class="muted" style="margin:6px 0 0">六座桥把小学的做法和初中的做法摆在一起看：负数、字母表示数、方程、比例函数、几何语言、坐标系。<b style="color:var(--pri)">看懂对照图，初一开学就不慌。</b></p>'+
     '<div class="btnrow" style="margin-top:12px"><button class="btn" onclick="go(\'bridge\')">去过桥'+icl('arrow',18,'#fff')+'</button></div></div>';
 
+  /* 母题馆入口 */
+  const muc=(S.mastered?Object.keys(S.mastered).length:0);
+  h+='<div class="card" style="background:linear-gradient(135deg,#FFF7ED,#FFEDF3);border:2px solid #FFD9C2">'+
+    '<h3>'+icl('book',20,'#F97316')+'母题馆 · 原理讲解　<span class="pill">'+muc+' / '+MUTI.length+' 已掌握</span></h3>'+
+    '<p class="muted" style="margin:6px 0 0">核心母题 + 重点题，每题都讲<b style="color:var(--pri)">为什么</b>。看懂母题，就能自己生出一堆题 —— 自学初中的钥匙。</p>'+
+    '<div class="btnrow" style="margin-top:12px"><button class="btn" onclick="go(\'mother\')">进母题馆'+icl('arrow',18,'#fff')+'</button></div></div>';
+
   /* 数独 */
   h+='<div class="card"><h3>'+icl('bulb',19,'#16A34A')+'每日一独（4×4 数独）</h3>'+
     '<p class="muted" style="margin:4px 0 10px">每行、每列、每个 2×2 宫里，1~4 各出现一次。练的是纯逻辑，不需要任何计算。</p>'+
@@ -836,6 +1022,54 @@ function dataCard(){
     '</div><input type="file" id="fileIn" accept=".json,application/json" class="hide" onchange="importJSON(this)"></div>';
 }
 
+/* ---------------- 母题馆（核心母题 + 原理讲解，自学用） ---------------- */
+function pageMother(){
+  const stages=[['小学','#4F6EF7'],['初中','#F97316']];
+  let h='<div class="qhead"><button class="back" onclick="go(\'home\')">'+icl('back',20)+'</button><div style="flex:1;font-weight:800;font-size:16px">母题馆 · 原理讲解</div>'+
+    '<span class="pill">'+(S.mastered?Object.keys(S.mastered).length:0)+'/'+MUTI.length+' 已掌握</span></div>';
+  h+='<div class="muted" style="margin:6px 0 4px">每道母题都讲<b>为什么</b>。看懂母题，就能自己生出同类题 —— 自学初中的钥匙。</div>';
+  stages.forEach(function(st){
+    const list=MUTI.filter(function(m){return m.stage===st[0];});
+    if(!list.length) return;
+    h+='<div class="mgrp"><h4 style="color:'+st[1]+'">'+st[0]+'核心母题（'+list.length+'）</h4><div class="mlist">';
+    list.forEach(function(m){
+      const ok=S.mastered&&S.mastered[m.id];
+      h+='<button class="mitem'+(ok?' ok':'')+'" onclick="showMother(\''+m.id+'\')"><div class="mt">'+esc(m.title)+(ok?' '+icl('chk',15,'#16A34A'):'')+'</div><div class="ms">'+esc(m.topic)+'</div></button>';
+    });
+    h+='</div></div>';
+  });
+  $('#main').innerHTML=h; window.scrollTo(0,0);
+}
+function showMother(id){
+  const m=MUTI.find(function(x){return x.id===id;}); if(!m) return;
+  MU=m;
+  const ok=S.mastered&&S.mastered[id];
+  let h='<div class="qhead"><button class="back" onclick="go(\'mother\')">'+icl('back',20)+'</button>'+
+    '<div style="flex:1"><div style="font-weight:800;font-size:16px">'+esc(m.title)+'</div><div class="muted" style="margin-top:2px">'+esc(m.stage)+' · '+esc(m.topic)+'</div></div>'+
+    '<button class="spk" onclick="readText(MU&&MU.q||\'\')" title="读题（语音）" aria-label="读题">'+icl('spk',21,'#4F6EF7')+'</button></div>';
+  h+='<div class="card"><div class="qmeta"><span class="pill">'+esc(m.stage)+'</span><span class="pill">'+esc(m.topic)+'</span></div>';
+  h+='<div class="qtext">'+esc(m.q).replace(/\n/g,'<br>')+'</div>';
+  if(m.svg) h+='<div class="qsvg">'+m.svg+'</div>';
+  h+='<div class="mwhy"><span class="lbl">'+icl('bulb',15,'#B7791F')+' 原理讲解（为什么）</span>'+m.why+'</div>';
+  h+='<div class="msol"><span class="lbl">'+icl('chk',15,'#15803D')+' 解法与结论</span>'+m.sol+'</div>';
+  if(m.variants&&m.variants.length){
+    h+='<div style="margin-top:14px"><b style="font-size:13px">举一反三（试试自己算）</b>';
+    m.variants.forEach(function(v){
+      h+='<div style="margin-top:8px;padding:10px;border:1.5px dashed var(--bd);border-radius:12px">'+esc(v.q).replace(/\n/g,'<br>')+(v.ans?' <span class="muted">（答案：'+esc(v.ans)+'）</span>':'')+'</div>';
+    });
+    h+='</div>';
+  }
+  h+='<div class="btnrow" style="margin-top:16px">';
+  h+='<button class="btn '+(ok?'line':'')+'" onclick="markMother(\''+id+'\')">'+(ok?icl('chk',18,'#16A34A')+' 已掌握（点取消）':'我学会了，标记掌握')+'</button>';
+  h+='</div></div>';
+  $('#main').innerHTML=h; window.scrollTo(0,0);
+}
+function markMother(id){
+  S.mastered=S.mastered||{};
+  if(S.mastered[id]){ delete S.mastered[id]; }
+  else { S.mastered[id]=true; S.points+=5; }
+  save(); showMother(id);
+}
 /* ---------------- 通用答题引擎 ---------------- */
 let QZ=null;
 function startQuiz(cat,ids,title){
@@ -856,6 +1090,7 @@ function renderQuiz(){
   let h='<div class="qhead"><button class="back" onclick="quitQuiz()">'+icl('back',20)+'</button>'+
     '<div style="flex:1"><div style="font-weight:800;font-size:16px">'+esc(QZ.title)+'</div>'+
     '<div class="dots" style="margin-top:5px">'+QZ.list.map((_,i)=>'<i class="'+(QZ.res[i]===true?'y':QZ.res[i]===false?'n':i===QZ.i?'cur':'')+'"></i>').join('')+'</div></div>'+
+    '<button class="spk" onclick="readQ()" title="读题（语音）" aria-label="读题">'+icl('spk',21,'#4F6EF7')+'</button>'+
     '<div class="muted" style="font-weight:700">'+(QZ.i+1)+'/'+QZ.list.length+'</div></div>';
 
   h+='<div class="card"><div class="qmeta"><span class="pill">'+esc(q.tag)+'</span><span class="pill lv'+q.lv+'">'+['','基础','进阶','挑战'][q.lv]+'</span>'+
