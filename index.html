@@ -282,7 +282,8 @@ const IC = {
   gear:'<circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.6v2.6M12 18.8v2.6M21.4 12h-2.6M5.2 12H2.6M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8M18.6 18.6l-1.8-1.8M7.2 7.2L5.4 5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   clock:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5.3l3.4 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   arrow:'<path d="M4 12h15m0 0l-5-5m5 5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
-  spk:'<path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M15.5 9.2a3.6 3.6 0 010 5.6M18 7a6.5 6.5 0 010 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'
+  spk:'<path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M15.5 9.2a3.6 3.6 0 010 5.6M18 7a6.5 6.5 0 010 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  flag:'<path d="M5 21V4m0 0h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
 };
 function ic(n,s,c){return '<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="'+(c||'currentColor')+'" style="flex:0 0 auto">'+IC[n]+'</svg>';}
 function icl(n,s,c){return '<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" style="color:'+(c||'currentColor')+';flex:0 0 auto">'+IC[n]+'</svg>';}
@@ -469,11 +470,11 @@ const Q_GEO=[
  h1:'从正前方看，挡在后面的看得见吗？只看最前面的"轮廓"。',
  h2:'左边那摞上下 2 个，右边那摞 1 个 —— 轮廓就是两列（一高 2、一高 1）。',
  sol:'从前面看，轮廓是 <b>2 列</b>（左边高 2 格、右边高 1 格）。<br><b>三视图核心：只看最前面那层的形状，被挡住的都不算。</b>这就是初中"视图"的雏形。'}
-,{id:'g16',cat:'geo',tag:'展开图·对面',lv:3,q:'下面是一张正方体纸盒的展开图，A 面的对面是哪一个面？',type:'choice',opts:['B','C','D','E','F'],ans:4,
+,{id:'g16',cat:'geo',tag:'展开图·对面',lv:3,q:'下面是一张正方体纸盒的展开图，A 面的对面是哪一个面？',type:'choice',opts:['B','C','D','E','F'],ans:3,
  svg:'<svg width="220" height="250" viewBox="0 0 220 250"><g fill="#FFF1E6" stroke="#F97316" stroke-width="2"><rect x="88" y="18" width="44" height="44" rx="5"/><rect x="38" y="72" width="44" height="44" rx="5"/><rect x="88" y="72" width="44" height="44" rx="5"/><rect x="138" y="72" width="44" height="44" rx="5"/><rect x="88" y="126" width="44" height="44" rx="5"/><rect x="88" y="180" width="44" height="44" rx="5"/></g><text x="110" y="46" font-size="18" text-anchor="middle" fill="#17224D" font-weight="700">A</text><text x="60" y="100" font-size="18" text-anchor="middle" fill="#17224D" font-weight="700">B</text><text x="110" y="100" font-size="18" text-anchor="middle" fill="#17224D" font-weight="700">C</text><text x="160" y="100" font-size="18" text-anchor="middle" fill="#17224D" font-weight="700">D</text><text x="110" y="154" font-size="18" text-anchor="middle" fill="#17224D" font-weight="700">E</text><text x="110" y="208" font-size="18" text-anchor="middle" fill="#17224D" font-weight="700">F</text></svg>',
- h1:'想象把它折起来：中间那块 C 是最后面的面。',
- h2:'A 在最上、F 在最下（挂在 E 下面），上下相对 → A 的对面是 F。',
- sol:'折好后 A 在上、F 在下，<b>A 的对面是 F</b>。<br>速记展开图：<b>相对的面永远不相邻</b>；上下、左右、前后各是一对对面。'}
+ h1:'把中间那块 C 当作"正面"，想想其他面折好后各在哪儿。',
+ h2:'C=正面：A 在 C 正上方→顶面，E 在 C 正下方→底面，F 在最底下折上去是背面（与 C 相对）。所以 A 的对面是 E。',
+ sol:'把 C 当作正面折：C=前面，A=顶面，E=底面，B=左面，D=右面，F=背面。<b>所以 A（顶面）的对面是 E（底面）。</b><br>验证：图中 A 只和 C 相邻，折好后 A 还会碰到 B、D、F，唯独碰不到 E —— <b>不相邻的两个面就是对面</b>。'}
 ,{id:'g17',cat:'geo',tag:'截面',lv:2,q:'把一个圆柱平行于底面横着切开，截面是什么形状？',type:'choice',opts:['圆','长方形','三角形'],ans:0,
  svg:'<svg width="180" height="170" viewBox="0 0 180 170"><ellipse cx="90" cy="40" rx="50" ry="14" fill="#DCE4FF" stroke="#4F6EF7" stroke-width="2"/><path d="M40 40 V130 A50 14 0 0 0 140 130 V40" fill="#EAF0FF" stroke="#4F6EF7" stroke-width="2"/><ellipse cx="90" cy="130" rx="50" ry="14" fill="#DCE4FF" stroke="#4F6EF7" stroke-width="2"/><line x1="40" y1="85" x2="140" y2="85" stroke="#F97316" stroke-width="2.4" stroke-dasharray="5 4"/><text x="148" y="89" font-size="12" fill="#F97316">切面</text></svg>',
  h1:'切面方向是"横着"、和底面平行。',
@@ -627,7 +628,7 @@ const BRIDGES=[
    h1:'速度不变，路程和时间成正比例（路程÷时间 = 定值）。',
    h2:'120/2 = 300/x，或者先求速度 60 km/h。',
    sol:'速度 = 120÷2 = 60 km/h，时间 = 300÷60 = <b>5</b> 小时。<br>比例式解法：120/2 = 300/x → 120x = 600 → x = 5。<br><b>初中会写成函数：s = 60t，你已经提前理解了。</b>'},
-  {id:'b4q3',cat:'bridge',tag:'按比分配',lv:2,q:'把 60 颗糖按 2 : 3 分给哥哥和妹妹，妹妹得几颗？',type:'input',ans:'36',
+  {id:'b4q3',cat:'bridge',tag:'按比分配',lv:2,q:'把 60 颗糖按「哥哥 : 妹妹 = 2 : 3」分给哥哥和妹妹，妹妹得几颗？',type:'input',ans:'36',
    h1:'2:3 表示把总数平均分成 (2+3) = 5 份。',
    h2:'每份 60÷5 = 12 颗，妹妹占 3 份。',
    sol:'60 ÷ (2+3) × 3 = 12 × 3 = <b>36</b> 颗。<br><b>按比分配三步：①求份数总和 ②求每份 ③乘各自份数。</b>做完记得验算：24 + 36 = 60 ✓'}
@@ -751,7 +752,7 @@ const MUTI=[
   q:'甲乙相距 240 千米，相向而行，甲每时 50 千米、乙每时 70 千米。几小时相遇？',
   why:'原理：相遇问题用"路程和 = 速度和 × 时间"。设时间为 x，列方程：50x + 70x = 240。',
   sol:'50x+70x=240 → 120x=240 → <b>x=2</b> 小时。<br>列方程三步：① 设未知数 ② 找等量关系 ③ 列式求解。方程就是"用字母当未知的小兵，让它帮你算"。',
-  variants:[{q:'甲乙相距 300 千米，甲每时 60、乙每时 40，几小时相遇？',ans:'3'},{q:'相距 240，甲 50 乙 70，若同向而行(甲在后追乙)，几小时追上？',ans:'追及'}]},
+  variants:[{q:'甲乙相距 300 千米，甲每时 60、乙每时 40，几小时相遇？',ans:'3'},{q:'甲乙相距 240 千米，同向而行：甲每时 70 千米在后追乙（乙每时 50 千米），几小时追上乙？',ans:'12'}]},
  {id:'m-c5',stage:'初中',topic:'等式性质',title:'解方程（为什么移项）',
   q:'解方程 2x + 3 = 11，第一步为什么要"两边都减 3"？',
   why:'原理：等式像天平，两边同加同减同乘同除（非零）仍相等。目标是把 x 单独留在左边，所以逆向"去掉"它旁边的数。',
@@ -811,7 +812,7 @@ const DEF=()=>({
   v:1, kid:'小朋友', pin:'', points:120,
   goals:{calc:12,rule:2,geo:2,logic:2,bridge:1},
   daily:{}, tasks:[], wrong:[], rewards:[], redeems:[],
-  done:{}, log:[], streakDays:3, lastDay:'', backupTip:0, mastered:{}, seeded:true
+  done:{}, log:[], streakDays:3, lastDay:'', backupTip:0, mastered:{}, doubts:[], seeded:true
 });
 let S=DEF(), MODE='kid', PAGE='home', PARENT_OK=false;
 
@@ -1046,7 +1047,8 @@ function showMother(id){
   const ok=S.mastered&&S.mastered[id];
   let h='<div class="qhead"><button class="back" onclick="go(\'mother\')">'+icl('back',20)+'</button>'+
     '<div style="flex:1"><div style="font-weight:800;font-size:16px">'+esc(m.title)+'</div><div class="muted" style="margin-top:2px">'+esc(m.stage)+' · '+esc(m.topic)+'</div></div>'+
-    '<button class="spk" onclick="readText(MU&&MU.q||\'\')" title="读题（语音）" aria-label="读题">'+icl('spk',21,'#4F6EF7')+'</button></div>';
+    '<button class="spk" onclick="readText(MU&&MU.q||\'\')" title="读题（语音）" aria-label="读题">'+icl('spk',21,'#4F6EF7')+'</button>'+
+    '<button class="spk" onclick="reportDoubt(\''+id+'\',\'mother\')" title="有疑问 / 报错" aria-label="有疑问">'+icl('flag',19,'#E11D48')+'</button></div>';
   h+='<div class="card"><div class="qmeta"><span class="pill">'+esc(m.stage)+'</span><span class="pill">'+esc(m.topic)+'</span></div>';
   h+='<div class="qtext">'+esc(m.q).replace(/\n/g,'<br>')+'</div>';
   if(m.svg) h+='<div class="qsvg">'+m.svg+'</div>';
@@ -1070,6 +1072,21 @@ function markMother(id){
   else { S.mastered[id]=true; S.points+=5; }
   save(); showMother(id);
 }
+/* 有疑问 / 报错：孩子做到某题觉得不对，一键记录，家长复核（防错静默传播的安全网） */
+function reportDoubt(qid,cat,qtext){
+  S.doubts=S.doubts||[];
+  if(S.doubts.some(d=>d.qid===qid)){ toast('这个疑问已经记过啦'); return; }
+  const q=qtext||(ALLQ[qid]&&ALLQ[qid].q)||(((MUTI||[]).find(x=>x.id===qid)||{}).q)||'';
+  S.doubts.push({qid:qid,cat:cat,q:(''+(q||'')).replace(/<[^>]+>/g,'').slice(0,140),t:Date.now(),fixed:false});
+  save();
+  toast('已记录疑问 ✔ 家长模式→待复核可查看');
+}
+function clearDoubt(i){
+  S.doubts=S.doubts||[];
+  if(!confirm('确认删除这条疑问记录？（复核完毕、或确认无误后清理）')) return;
+  S.doubts.splice(i,1); save(); render();
+  toast('已清理');
+}
 /* ---------------- 通用答题引擎 ---------------- */
 let QZ=null;
 function startQuiz(cat,ids,title){
@@ -1091,6 +1108,7 @@ function renderQuiz(){
     '<div style="flex:1"><div style="font-weight:800;font-size:16px">'+esc(QZ.title)+'</div>'+
     '<div class="dots" style="margin-top:5px">'+QZ.list.map((_,i)=>'<i class="'+(QZ.res[i]===true?'y':QZ.res[i]===false?'n':i===QZ.i?'cur':'')+'"></i>').join('')+'</div></div>'+
     '<button class="spk" onclick="readQ()" title="读题（语音）" aria-label="读题">'+icl('spk',21,'#4F6EF7')+'</button>'+
+    '<button class="spk" onclick="reportDoubt(q.id,q.cat)" title="有疑问 / 报错" aria-label="有疑问">'+icl('flag',19,'#E11D48')+'</button>'+
     '<div class="muted" style="font-weight:700">'+(QZ.i+1)+'/'+QZ.list.length+'</div></div>';
 
   h+='<div class="card"><div class="qmeta"><span class="pill">'+esc(q.tag)+'</span><span class="pill lv'+q.lv+'">'+['','基础','进阶','挑战'][q.lv]+'</span>'+
@@ -1407,6 +1425,7 @@ function renderParent(){
   if(PAGE==='ptask')   return pageTask();
   if(PAGE==='preport') return pageReport();
   if(PAGE==='pshop')   return pageShop();
+  if(PAGE==='pcheck')  return pageCheck();
   pageParentHome();
 }
 function lockScreen(){
@@ -1454,6 +1473,8 @@ function pageParentHome(){
   if(weak.length){ any=true; h+='<div class="titem"><div class="ic">'+icl('chart',19,'#4F6EF7')+'</div><div class="tx"><div class="t1">薄弱点：'+weak.map(w=>esc(w[0])).join('、')+'</div><div class="t2">建议针对这几个点布置任务</div></div><button class="btn sm ghost" onclick="go(\'preport\')">看报告</button></div>'; }
   const pend=S.redeems.filter(x=>x.status==='pending');
   if(pend.length){ any=true; h+='<div class="titem"><div class="ic">'+icl('gift',19,'#F5A524')+'</div><div class="tx"><div class="t1">'+pend.length+' 个奖励等待确认</div><div class="t2">'+esc(pend.map(p=>p.name).join('、'))+'</div></div><button class="btn sm warn" onclick="go(\'pshop\')">去确认</button></div>'; }
+  const pendD=S.doubts.filter(d=>!d.fixed).length;
+  if(pendD){ any=true; h+='<div class="titem over"><div class="ic">'+icl('flag',19,'#E11D48')+'</div><div class="tx"><div class="t1">'+pendD+' 个题目被孩子标记"有疑问"'+'<span class="tag-over">待复核</span></div><div class="t2">可能是讲解或答案有误，请尽快复核（防错网）</div></div><button class="btn sm bad" onclick="go(\'pcheck\')">去复核</button></div>'; }
   if(!any) h+='<div class="allclear">'+icl('chk',24,'#16A34A')+'<div>一切正常，孩子节奏很好</div></div>';
   h+='</div></div>';
 
@@ -1512,6 +1533,19 @@ function addTask(){
 }
 function doneTask(id){ const x=S.tasks.find(y=>y.id===id); if(x){ x.done=true; S.points+=x.pts; save(); toast('+'+x.pts+' 分'); render(); } }
 function delTask(id){ if(confirm('删除这个任务？')){ S.tasks=S.tasks.filter(y=>y.id!==id); save(); render(); } }
+function pageCheck(){
+  const list=(S.doubts||[]).filter(d=>!d.fixed);
+  let h='<div class="qhead"><button class="back" onclick="go(\'parent\')">'+icl('back',20)+'</button><div style="flex:1;font-weight:800;font-size:16px">待复核疑问</div></div>';
+  h+='<div class="card"><p class="muted" style="margin:2px 0 0">孩子在做题/看母题时若觉得"答案或讲解不对"，会一键标记到这里。请尽快复核——<b>这是防止错误被孩子默默学进去的安全网</b>。复核后点"确认无误"即可清除。</p></div>';
+  if(!list.length){ h+='<div class="card"><div class="allclear">'+icl('chk',24,'#16A34A')+'<div>暂无待复核的疑问 👍</div></div></div>'; $('#main').innerHTML=h; window.scrollTo(0,0); return; }
+  list.forEach((d,i)=>{
+    const idx=S.doubts.indexOf(d);
+    h+='<div class="card" style="border-left:4px solid var(--bad)"><div class="qmeta"><span class="pill">'+esc(CATNAME[d.cat]||d.cat)+'</span><span class="pill lv3">'+esc(d.qid)+'</span></div>'+
+      '<div class="qtext" style="margin-top:8px">'+esc(d.q||'（无题目文本）')+'</div>'+
+      '<div class="btnrow" style="margin-top:12px"><button class="btn sm ok" onclick="clearDoubt('+idx+')">确认无误 / 已修正</button></div></div>';
+  });
+  $('#main').innerHTML=h; window.scrollTo(0,0);
+}
 
 function pageReport(){
   const byTag={};
