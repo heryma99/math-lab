@@ -283,7 +283,8 @@ const IC = {
   clock:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5.3l3.4 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   arrow:'<path d="M4 12h15m0 0l-5-5m5 5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   spk:'<path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M15.5 9.2a3.6 3.6 0 010 5.6M18 7a6.5 6.5 0 010 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
-  flag:'<path d="M5 21V4m0 0h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+  flag:'<path d="M5 21V4m0 0h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  stat:'<path d="M4 20v-9M10 20V4M16 20v-13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3 20h17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
 };
 function ic(n,s,c){return '<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="'+(c||'currentColor')+'" style="flex:0 0 auto">'+IC[n]+'</svg>';}
 function icl(n,s,c){return '<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" style="color:'+(c||'currentColor')+';flex:0 0 auto">'+IC[n]+'</svg>';}
@@ -495,6 +496,129 @@ const Q_GEO=[
  h1:'把"筒"沿一条竖线剪开、摊平，就变成一个平面图形。',
  h2:'摊平后，圆柱的高变成矩形的"宽"，底面周长变成矩形的"长"。',
  sol:'侧面展开是 <b>长方形</b>（底面周长 × 高）。<br>这条规律初中算圆柱侧面积、表面积全靠它：<b>S侧 = 2πr × h</b>。'}
+
+,{id:'g21',cat:'geo',tag:'圆的周长',lv:1,q:'一个圆的直径 d = 10 厘米，它的周长是多少？（π 取 3.14）',type:'input',ans:'31.4',
+ svg:'<svg width="200" height="150" viewBox="0 0 200 150"><circle cx="100" cy="75" r="55" fill="#EAF0FF" stroke="#4F6EF7" stroke-width="2.5"/><line x1="45" y1="75" x2="155" y2="75" stroke="#E11D48" stroke-width="2.5"/><text x="100" y="68" font-size="13" text-anchor="middle" fill="#E11D48">d=10</text></svg>',
+ h1:'圆的周长公式：C = π × d（直径）。',
+ h2:'把数字代进去：3.14 × 10。',
+ sol:'C = πd = 3.14 × 10 = <b>31.4</b> 厘米。<br>记住：<b>周长 = π × 直径</b>，初中算圆都离不开它。'}
+
+,{id:'g22',cat:'geo',tag:'圆的面积',lv:1,q:'一个圆的半径 r = 5 厘米，它的面积是多少？（π 取 3.14）',type:'input',ans:'78.5',
+ svg:'<svg width="200" height="150" viewBox="0 0 200 150"><circle cx="100" cy="75" r="55" fill="#EAF0FF" stroke="#4F6EF7" stroke-width="2.5"/><line x1="100" y1="75" x2="155" y2="75" stroke="#16A34A" stroke-width="2.5"/><text x="128" y="68" font-size="13" text-anchor="middle" fill="#16A34A">r=5</text></svg>',
+ h1:'圆的面积公式：S = π × r × r = πr²。',
+ h2:'3.14 × 5 × 5 = 3.14 × 25。',
+ sol:'S = πr² = 3.14 × 5² = 3.14 × 25 = <b>78.5</b> 平方厘米。<br><b>面积 = π × 半径的平方</b>。'}
+
+,{id:'g23',cat:'geo',tag:'三角形内角',lv:1,q:'一个三角形，其中两个角分别是 50° 和 60°，第三个角是多少度？',type:'input',ans:'70',
+ svg:'<svg width="200" height="150" viewBox="0 0 200 150"><path d="M40 120 L100 40 L160 120 Z" fill="#FFF1E6" stroke="#F97316" stroke-width="2.5"/><text x="60" y="100" font-size="13" fill="#F97316">50°</text><text x="130" y="100" font-size="13" fill="#F97316">60°</text><text x="95" y="135" font-size="13" fill="#17224D">?°</text></svg>',
+ h1:'任何三角形的三个角加起来都是 180°（三角形内角和定理）。',
+ h2:'第三个角 = 180° − 50° − 60°。',
+ sol:'180 − 50 − 60 = <b>70</b> 度。<br><b>三角形内角和 = 180°</b>，初中几何天天用。'}
+
+,{id:'g24',cat:'geo',tag:'等腰三角形',lv:2,q:'等腰三角形顶角 40°，它的两个底角各是多少度？',type:'input',ans:'70',
+ svg:'<svg width="200" height="150" viewBox="0 0 200 150"><path d="M100 40 L50 120 L150 120 Z" fill="#E8F8EE" stroke="#16A34A" stroke-width="2.5"/><text x="100" y="80" font-size="13" text-anchor="middle" fill="#16A34A">40°</text><text x="55" y="138" font-size="13" fill="#17224D">?°</text><text x="138" y="138" font-size="13" fill="#17224D">?°</text></svg>',
+ h1:'等腰三角形两腰相等，两个底角也相等。三个角还是 180°。',
+ h2:'(180° − 40°) ÷ 2 = 140° ÷ 2。',
+ sol:'(180 − 40) ÷ 2 = 140 ÷ 2 = <b>70</b> 度。<br>底角 = (180° − 顶角) ÷ 2。'}
+
+,{id:'g25',cat:'geo',tag:'补角',lv:1,q:'一个角是 35°，它的补角是多少度？（补角 = 和它凑成 180° 的角）',type:'input',ans:'145',
+ svg:'<svg width="200" height="150" viewBox="0 0 200 150"><line x1="30" y1="110" x2="170" y2="110" stroke="#94A3B8" stroke-width="2"/><path d="M100 110 L100 50" stroke="#4F6EF7" stroke-width="2.5"/><path d="M100 110 L155 80" stroke="#E11D48" stroke-width="2.5"/><text x="112" y="78" font-size="13" fill="#E11D48">35°</text><text x="120" y="100" font-size="13" fill="#4F6EF7">?°</text></svg>',
+ h1:'补角相加 = 180°（两个角拼成一条直线）。',
+ h2:'补角 = 180° − 35°。',
+ sol:'180 − 35 = <b>145</b> 度。<br><b>补角 = 180° − 已知角</b>；平角本身是 180°。'}
+
+,{id:'g26',cat:'geo',tag:'对称轴',lv:2,q:'下面哪个图形只有 1 条对称轴？',type:'choice',opts:['等腰三角形','长方形','正方形','圆'],ans:0,
+ svg:'<svg width="220" height="120" viewBox="0 0 220 120"><path d="M40 95 L70 35 L100 95 Z" fill="#E8F8EE" stroke="#16A34A" stroke-width="2.5"/><line x1="70" y1="35" x2="70" y2="95" stroke="#E11D48" stroke-width="1.5" stroke-dasharray="4 3"/></svg>',
+ h1:'对称轴：把图形对折能完全重合的那条线。',
+ h2:'等腰三角形只有 1 条（从顶角到底边中点）；长方形 2 条、正方形 4 条、圆有无数条。',
+ sol:'只有 <b>等腰三角形</b> 恰好 1 条对称轴。<br>长方形 2 条、正方形 4 条、圆无数条。'}
+
+,{id:'g27',cat:'geo',tag:'平行四边形面积',lv:1,q:'一个平行四边形，底 8 厘米、高 5 厘米，面积是多少？',type:'input',ans:'40',
+ svg:'<svg width="200" height="150" viewBox="0 0 200 150"><path d="M50 50 L150 50 L130 115 L30 115 Z" fill="#FFF1E6" stroke="#F97316" stroke-width="2.5"/><line x1="30" y1="115" x2="150" y2="50" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/><text x="85" y="42" font-size="13" fill="#F97316">底=8</text><line x1="30" y1="115" x2="30" y2="50" stroke="#E11D48" stroke-width="2"/><text x="8" y="90" font-size="13" fill="#E11D48">高=5</text></svg>',
+ h1:'平行四边形面积 = 底 × 高（不是邻边相乘）。',
+ h2:'8 × 5。',
+ sol:'S = 底 × 高 = 8 × 5 = <b>40</b> 平方厘米。<br>"高"是从对边垂直落下的距离，不是斜边长。'}
+
+,{id:'g28',cat:'geo',tag:'长方形周长',lv:1,q:'一个长方形，长 12 厘米、宽 7 厘米，周长是多少？',type:'input',ans:'38',
+ svg:'<svg width="200" height="150" viewBox="0 0 200 150"><rect x="40" y="45" width="120" height="70" fill="#EDF1FF" stroke="#4F6EF7" stroke-width="2.5"/><text x="98" y="38" font-size="13" text-anchor="middle" fill="#4F6EF7">长=12</text><text x="18" y="85" font-size="13" fill="#4F6EF7">宽=7</text></svg>',
+ h1:'长方形周长 =（长 + 宽）× 2。',
+ h2:'(12 + 7) × 2 = 19 × 2。',
+ sol:'(12 + 7) × 2 = 19 × 2 = <b>38</b> 厘米。<br>也可以 长×2 + 宽×2 = 24 + 14 = 38。'}
+
+,{id:'g29',cat:'geo',tag:'比例尺',lv:2,q:'比例尺 1 : 2000，地图上量得 3 厘米，实际长度是多少厘米？',type:'input',ans:'6000',
+ svg:'<svg width="200" height="130" viewBox="0 0 200 130"><rect x="35" y="35" width="130" height="60" rx="6" fill="#F3EDFF" stroke="#8B5CF6" stroke-width="2"/><text x="100" y="62" font-size="13" text-anchor="middle" fill="#8B5CF6">1 : 2000</text><line x1="50" y1="105" x2="150" y2="105" stroke="#8B5CF6" stroke-width="2.5"/><text x="100" y="122" font-size="12" text-anchor="middle" fill="#17224D">图上 3 厘米</text></svg>',
+ h1:'比例尺 1:2000 表示：图上 1 厘米 = 实际 2000 厘米。',
+ h2:'实际 = 图上 × 2000 = 3 × 2000。',
+ sol:'实际 = 3 × 2000 = <b>6000</b> 厘米（= 60 米）。<br><b>实际距离 = 图上距离 × 比例尺后项</b>。'}
+
+,{id:'g30',cat:'geo',tag:'扇形圆心角',lv:1,q:'把一个圆平均分成 4 等份，每一份的圆心角是多少度？',type:'input',ans:'90',
+ svg:'<svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="55" fill="#FFF" stroke="#94A3B8" stroke-width="2"/><line x1="75" y1="75" x2="75" y2="20" stroke="#4F6EF7" stroke-width="2"/><line x1="75" y1="75" x2="130" y2="75" stroke="#4F6EF7" stroke-width="2"/><line x1="75" y1="75" x2="75" y2="130" stroke="#4F6EF7" stroke-width="2"/><line x1="75" y1="75" x2="20" y2="75" stroke="#4F6EF7" stroke-width="2"/></svg>',
+ h1:'一整圈是 360°，平均分成 4 份。',
+ h2:'360° ÷ 4。',
+ sol:'360 ÷ 4 = <b>90</b> 度。<br>每一份是直角（90°），四份拼成整圆。'}
+];
+
+/* --- 统计图表模块（条形/折线/扇形 + 平均数/众数/中位数，自学用） --- */
+const Q_STAT=[
+ {id:'s1',cat:'stat',tag:'条形图·读最多',lv:1,q:'下面条形图记录了一周每天的作业题数。哪一天的作业最多？',type:'choice',opts:['周一','周三','周五','周日'],ans:2,
+  svg:'<svg width="320" height="180" viewBox="0 0 320 180"><line x1="40" y1="20" x2="40" y2="150" stroke="#94A3B8" stroke-width="1.5"/><line x1="40" y1="150" x2="300" y2="150" stroke="#94A3B8" stroke-width="1.5"/><rect x="55" y="110" width="30" height="40" fill="#4F6EF7"/><rect x="105" y="90" width="30" height="60" fill="#4F6EF7"/><rect x="155" y="50" width="30" height="100" fill="#E11D48"/><rect x="205" y="120" width="30" height="30" fill="#4F6EF7"/><text x="70" y="168" font-size="11" text-anchor="middle">周一</text><text x="120" y="168" font-size="11" text-anchor="middle">周三</text><text x="170" y="168" font-size="11" text-anchor="middle">周五</text><text x="220" y="168" font-size="11" text-anchor="middle">周日</text></svg>',
+  h1:'条形图比的是"柱子高低"：哪根最高，哪天就最多。',
+  h2:'周五的柱子最高（到 100 那格）。',
+  sol:'<b>周五</b> 作业最多。<br>读条形图口诀：<b>看柱子高矮，高的就是大的</b>。'}
+
+,{id:'s2',cat:'stat',tag:'条形图·求和',lv:1,q:'小明 4 月读 8 本、5 月读 12 本、6 月读 10 本课外书。三个月一共读了多少本？',type:'input',ans:'30',
+  svg:'<svg width="300" height="180" viewBox="0 0 300 180"><line x1="35" y1="20" x2="35" y2="150" stroke="#94A3B8" stroke-width="1.5"/><line x1="35" y1="150" x2="280" y2="150" stroke="#94A3B8" stroke-width="1.5"/><rect x="55" y="70" width="36" height="80" fill="#4F6EF7"/><rect x="115" y="30" width="36" height="120" fill="#4F6EF7"/><rect x="175" y="50" width="36" height="100" fill="#4F6EF7"/><text x="73" y="64" font-size="12" text-anchor="middle">8</text><text x="133" y="24" font-size="12" text-anchor="middle">12</text><text x="193" y="44" font-size="12" text-anchor="middle">10</text><text x="73" y="168" font-size="11" text-anchor="middle">4月</text><text x="133" y="168" font-size="11" text-anchor="middle">5月</text><text x="193" y="168" font-size="11" text-anchor="middle">6月</text></svg>',
+  h1:'把三个月的本数加起来。',
+  h2:'8 + 12 + 10。',
+  sol:'8 + 12 + 10 = <b>30</b> 本。<br>条形图上的数字可以直接拿来加。'}
+
+,{id:'s3',cat:'stat',tag:'折线图·最高点',lv:1,q:'折线图记录小明 5 天体温（℃）：第1天37.0、第2天38.2、第3天39.0、第4天38.1、第5天37.2。体温最高出现在第几天？',type:'input',ans:'3',
+  svg:'<svg width="300" height="180" viewBox="0 0 300 180"><line x1="35" y1="20" x2="35" y2="150" stroke="#94A3B8" stroke-width="1.5"/><line x1="35" y1="150" x2="280" y2="150" stroke="#94A3B8" stroke-width="1.5"/><polyline points="55,130 105,95 155,55 205,92 255,122" fill="none" stroke="#E11D48" stroke-width="2.5"/><circle cx="155" cy="55" r="4" fill="#E11D48"/><text x="55" y="168" font-size="11" text-anchor="middle">1</text><text x="105" y="168" font-size="11" text-anchor="middle">2</text><text x="155" y="168" font-size="11" text-anchor="middle">3</text><text x="205" y="168" font-size="11" text-anchor="middle">4</text><text x="255" y="168" font-size="11" text-anchor="middle">5</text></svg>',
+  h1:'折线图比"点的高低"：最高点就是最大值的那天。',
+  h2:'第 3 天的点最靠上（39.0）。',
+  sol:'体温最高在 <b>第 3 天</b>（39.0℃）。<br>折线图看趋势：点越高值越大，连起来还能看"升/降"。'}
+
+,{id:'s4',cat:'stat',tag:'折线图·读数值',lv:1,q:'一周气温折线图：周一16℃、周二18℃、周三20℃、周四19℃、周五22℃。周三气温多少℃？',type:'input',ans:'20',
+  svg:'<svg width="300" height="180" viewBox="0 0 300 180"><line x1="35" y1="20" x2="35" y2="150" stroke="#94A3B8" stroke-width="1.5"/><line x1="35" y1="150" x2="280" y2="150" stroke="#94A3B8" stroke-width="1.5"/><polyline points="55,120 105,100 155,80 205,90 255,60" fill="none" stroke="#4F6EF7" stroke-width="2.5"/><circle cx="155" cy="80" r="4" fill="#4F6EF7"/><text x="155" y="72" font-size="12" text-anchor="middle" fill="#4F6EF7">20</text></svg>',
+  h1:'折线图上每个点对应一个数值，看它落在哪条横线上。',
+  h2:'周三的点标着 20。',
+  sol:'周三气温 <b>20℃</b>。<br>折线图读值：先看横轴找"哪天"，再看点的高度。'}
+
+,{id:'s5',cat:'stat',tag:'扇形图·占比差',lv:2,q:'扇形图：喜欢足球的占 40%，喜欢篮球的占 30%，其他占 30%。喜欢足球的比喜欢篮球多百分之几？',type:'input',ans:'10',
+  svg:'<svg width="180" height="160" viewBox="0 0 180 160"><circle cx="90" cy="80" r="60" fill="#4F6EF7"/><path d="M90 80 L90 20 A60 60 0 0 1 142 53 Z" fill="#E11D48"/><path d="M90 80 L142 53 A60 60 0 0 1 142 107 Z" fill="#F5A524"/><text x="60" y="50" font-size="12" fill="#fff">足球40%</text><text x="118" y="92" font-size="12" fill="#fff">篮球30%</text></svg>',
+  h1:'扇形图看"每一块占整体的百分之几"。',
+  h2:'足球 40% − 篮球 30%。',
+  sol:'40% − 30% = <b>10%</b>。<br>扇形图比"块大小"：块越大占比越大，整圆是 100%。'}
+
+,{id:'s6',cat:'stat',tag:'扇形图·算人数',lv:2,q:'全班 40 人，扇形图显示"爱画画"占 25%。爱画画的有多少人？',type:'input',ans:'10',
+  svg:'<svg width="170" height="160" viewBox="0 0 170 160"><circle cx="85" cy="80" r="60" fill="#EDF1FF" stroke="#94A3B8" stroke-width="2"/><path d="M85 80 L85 20 A60 60 0 0 1 137 47 Z" fill="#4F6EF7"/><text x="100" y="55" font-size="12" fill="#4F6EF7">25%</text></svg>',
+  h1:'"占 25%"就是"全班人数的四分之一"。',
+  h2:'40 × 25% = 40 × 0.25。',
+  sol:'40 × 25% = 40 × 0.25 = <b>10</b> 人。<br>扇形图算实际数：<b>总数 × 占比</b>。'}
+
+,{id:'s7',cat:'stat',tag:'平均数',lv:2,q:'四次测验得分：90、85、95、90。平均分是多少？',type:'input',ans:'90',
+  svg:'<svg width="280" height="150" viewBox="0 0 280 150"><g fill="#8B5CF6"><rect x="40" y="40" width="34" height="90"/><rect x="95" y="65" width="34" height="65"/><rect x="150" y="20" width="34" height="110"/><rect x="205" y="40" width="34" height="90"/></g><line x1="20" y1="90" x2="260" y2="90" stroke="#E11D48" stroke-width="2" stroke-dasharray="5 4"/><text x="140" y="112" font-size="12" text-anchor="middle" fill="#E11D48">平均线 90</text></svg>',
+  h1:'平均数 = 所有数加起来 ÷ 个数。',
+  h2:'(90 + 85 + 95 + 90) ÷ 4 = 360 ÷ 4。',
+  sol:'(90+85+95+90) ÷ 4 = 360 ÷ 4 = <b>90</b> 分。<br>平均数代表"一般水平"，会被极端值拉高或拉低。'}
+
+,{id:'s8',cat:'stat',tag:'众数',lv:1,q:'一组数据：3、5、5、7、9。出现次数最多的数是哪个？（这叫"众数"）',type:'input',ans:'5',
+  svg:'<svg width="260" height="150" viewBox="0 0 260 150"><g fill="#16A34A"><circle cx="50" cy="120" r="10"/><circle cx="100" cy="120" r="10"/><circle cx="150" cy="120" r="10"/><circle cx="200" cy="120" r="10"/><circle cx="230" cy="120" r="10"/></g><text x="50" y="145" font-size="11" text-anchor="middle">3</text><text x="100" y="145" font-size="11" text-anchor="middle">5</text><text x="150" y="145" font-size="11" text-anchor="middle">5</text><text x="200" y="145" font-size="11" text-anchor="middle">7</text><text x="230" y="145" font-size="11" text-anchor="middle">9</text></svg>',
+  h1:'众数 = 出现次数最多的那个数。',
+  h2:'5 出现了 2 次，别的都只出现 1 次。',
+  sol:'<b>5</b> 出现的次数最多，所以众数是 5。<br>众数表示"大家最常遇到的值"。'}
+
+,{id:'s9',cat:'stat',tag:'中位数',lv:2,q:'一组数据已经从小到大排好：2、4、6、8、10。中间的那个数（中位数）是多少？',type:'input',ans:'6',
+  svg:'<svg width="260" height="130" viewBox="0 0 260 130"><g fill="#4F6EF7"><circle cx="45" cy="70" r="11"/><circle cx="95" cy="70" r="11"/><circle cx="145" cy="70" r="13" fill="#E11D48"/><circle cx="195" cy="70" r="11"/><circle cx="245" cy="70" r="11"/></g><text x="45" y="105" font-size="11" text-anchor="middle">2</text><text x="95" y="105" font-size="11" text-anchor="middle">4</text><text x="145" y="105" font-size="11" text-anchor="middle">6</text><text x="195" y="105" font-size="11" text-anchor="middle">8</text><text x="245" y="105" font-size="11" text-anchor="middle">10</text></svg>',
+  h1:'中位数 = 把数据排好序后，最中间那个数。',
+  h2:'5 个数，第 3 个（正中间）就是中位数。',
+  sol:'正中间是第 3 个数 = <b>6</b>。<br>奇数个：取中间；偶数个：取中间两个的平均。'}
+
+,{id:'s10',cat:'stat',tag:'扇形图·圆心角',lv:1,q:'扇形图中某部分占整体的 1/4，它对应的圆心角是多少度？',type:'input',ans:'90',
+  svg:'<svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="55" fill="#EDF1FF" stroke="#94A3B8" stroke-width="2"/><path d="M75 75 L75 20 A55 55 0 0 1 124 75 Z" fill="#4F6EF7"/><text x="95" y="60" font-size="12" fill="#4F6EF7">1/4</text></svg>',
+  h1:'整圆圆心角是 360°，占几分之几就乘几分之几。',
+  h2:'360° × 1/4。',
+  sol:'360 × 1/4 = <b>90</b> 度（直角）。<br>扇形圆心角 = 360° × 该部分占比。'}
 ];
 
 /* --- 模块3：推理闯关 --- */
@@ -681,8 +805,8 @@ const BRIDGES=[
 const ALLQ={};
 [...Q_RULE,...Q_GEO,...Q_LOGIC].forEach(q=>ALLQ[q.id]=q);
 BRIDGES.forEach(b=>b.qs.forEach(q=>ALLQ[q.id]=q));
-const CATQ={rule:Q_RULE,geo:Q_GEO,logic:Q_LOGIC,bridge:BRIDGES.flatMap(b=>b.qs)};
-const CATNAME={calc:'速算',rule:'找规律',geo:'图形空间',logic:'推理闯关',bridge:'初中先修'};
+const CATQ={rule:Q_RULE,geo:Q_GEO,logic:Q_LOGIC,bridge:BRIDGES.flatMap(b=>b.qs),stat:Q_STAT};
+const CATNAME={calc:'速算',rule:'找规律',geo:'图形空间',logic:'推理闯关',bridge:'初中先修',stat:'统计图表'};
 
 /* ==========================================================
    母题馆：小学 + 初中 核心母题 / 重点题 / 母题 + 原理讲解
@@ -810,7 +934,7 @@ const SUDOKU=[
    ========================================================== */
 const DEF=()=>({
   v:1, kid:'小朋友', pin:'', points:120,
-  goals:{calc:12,rule:2,geo:2,logic:2,bridge:1},
+  goals:{calc:12,rule:2,geo:2,logic:2,bridge:1,stat:2},
   daily:{}, tasks:[], wrong:[], rewards:[], redeems:[],
   done:{}, log:[], streakDays:3, lastDay:'', backupTip:0, mastered:{}, doubts:[], seeded:true
 });
@@ -930,7 +1054,7 @@ function renderHud(){
     '<div class="hitem">'+icl('chart',17,'#fff')+' 今日 <b>'+todayPct()+'%</b></div>';
 }
 function renderBottom(){
-  const K=[['home','home','首页'],['bridge','bridge','先修桥'],['wrong','book','错题本'],['me','chart','我的']];
+  const K=[['home','home','首页'],['bridge','bridge','先修桥'],['stat','stat','图表'],['wrong','book','错题本'],['me','chart','我的']];
   const P=[['home','home','概览'],['ptask','star','布置'],['preport','chart','报告'],['pshop','gift','奖励']];
   const L=MODE==='kid'?K:P;
   $('#bottom').innerHTML=L.map(([p,i,n])=>'<button class="'+(PAGE===p?'on':'')+'" onclick="go(\''+p+'\')">'+icl(i,21)+'<span>'+n+'</span></button>').join('');
@@ -944,6 +1068,7 @@ function renderKid(){
   if(PAGE==='wrong')  return pageWrong();
   if(PAGE==='me')     return pageMe();
   if(PAGE==='mother') return pageMother();
+  if(PAGE==='stat') return pageStat();
   pageHome();
 }
 
@@ -1002,6 +1127,13 @@ function pageHome(){
     '<h3>'+icl('book',20,'#F97316')+'母题馆 · 原理讲解　<span class="pill">'+muc+' / '+MUTI.length+' 已掌握</span></h3>'+
     '<p class="muted" style="margin:6px 0 0">核心母题 + 重点题，每题都讲<b style="color:var(--pri)">为什么</b>。看懂母题，就能自己生出一堆题 —— 自学初中的钥匙。</p>'+
     '<div class="btnrow" style="margin-top:12px"><button class="btn" onclick="go(\'mother\')">进母题馆'+icl('arrow',18,'#fff')+'</button></div></div>';
+
+  /* 统计图表入口 */
+  const sc=(S.mastered?Object.keys(S.mastered).filter(function(k){return k[0]==='s';}).length:0);
+  h+='<div class="card" style="background:linear-gradient(135deg,#EAF0FF,#E8F8EE);border:2px solid #C9D6FF">'+
+    '<h3>'+icl('stat',20,'#4F6EF7')+'统计图表 · 看图说话　<span class="pill">'+sc+' / '+Q_STAT.length+' 已掌握</span></h3>'+
+    '<p class="muted" style="margin:6px 0 0">条形图比多少、折线图看趋势、扇形图看占比。<b style="color:var(--pri)">先认识三种图，再练读图</b> —— 这是初一统计的基础。</p>'+
+    '<div class="btnrow" style="margin-top:12px"><button class="btn" onclick="go(\'stat\')">去读图'+icl('arrow',18,'#fff')+'</button></div></div>';
 
   /* 数独 */
   h+='<div class="card"><h3>'+icl('bulb',19,'#16A34A')+'每日一独（4×4 数独）</h3>'+
@@ -1072,6 +1204,52 @@ function markMother(id){
   else { S.mastered[id]=true; S.points+=5; }
   save(); showMother(id);
 }
+/* ---------------- 统计图表页（看图说话，自学用） ---------------- */
+function pageStat(){
+  let h='<div class="qhead"><button class="back" onclick="go(\'home\')">'+icl('back',20)+'</button><div style="flex:1;font-weight:800;font-size:16px">统计图表 · 看图说话</div>'+
+    '<span class="pill">'+(S.mastered?Object.keys(S.mastered).filter(function(k){return k[0]==='s';}).length:0)+'/'+Q_STAT.length+' 已掌握</span></div>';
+  h+='<div class="card" style="background:linear-gradient(135deg,#EAF0FF,#F3EDFF);border:2px solid #D9E0FF">';
+  h+='<h3>'+icl('stat',20,'#4F6EF7')+'先认识三种统计图</h3><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">';
+  h+='<div style="flex:1;min-width:130px"><div class="muted" style="font-weight:700;margin-bottom:4px">① 条形图</div><svg width="120" height="80" viewBox="0 0 120 80"><rect x="15" y="40" width="18" height="30" fill="#4F6EF7"/><rect x="45" y="25" width="18" height="45" fill="#4F6EF7"/><rect x="75" y="50" width="18" height="20" fill="#4F6EF7"/></svg><div class="muted" style="font-size:12px">比多少：柱子越高越大</div></div>';
+  h+='<div style="flex:1;min-width:130px"><div class="muted" style="font-weight:700;margin-bottom:4px">② 折线图</div><svg width="120" height="80" viewBox="0 0 120 80"><polyline points="15,60 45,35 75,45 105,20" fill="none" stroke="#E11D48" stroke-width="2.5"/><circle cx="105" cy="20" r="3.5" fill="#E11D48"/></svg><div class="muted" style="font-size:12px">看趋势：升还是降</div></div>';
+  h+='<div style="flex:1;min-width:130px"><div class="muted" style="font-weight:700;margin-bottom:4px">③ 扇形图</div><svg width="120" height="80" viewBox="0 0 120 80"><circle cx="60" cy="40" r="32" fill="#EDF1FF" stroke="#94A3B8" stroke-width="2"/><path d="M60 40 L60 8 A32 32 0 0 1 92 40 Z" fill="#4F6EF7"/></svg><div class="muted" style="font-size:12px">看占比：块越大占比越大</div></div>';
+  h+='</div></div>';
+  h+='<div class="mgrp"><h4 style="color:#4F6EF7">读图练习（'+Q_STAT.length+'）</h4><div class="mlist">';
+  Q_STAT.forEach(function(m){
+    const ok=S.mastered&&S.mastered[m.id];
+    const qtxt=m.q.replace(/<[^>]+>/g,'');
+    h+='<button class="mitem'+(ok?' ok':'')+'" onclick="showStat(\''+m.id+'\')"><div class="mt">'+esc(m.tag)+(ok?' '+icl('chk',15,'#16A34A'):'')+'</div><div class="ms">'+esc(qtxt.slice(0,20))+'…</div></button>';
+  });
+  h+='</div></div>';
+  $('#main').innerHTML=h; window.scrollTo(0,0);
+}
+function showStat(id){
+  const m=Q_STAT.find(function(x){return x.id===id;}); if(!m) return;
+  const ok=S.mastered&&S.mastered[id];
+  const rev=STAT_REVEAL[id];
+  let h='<div class="qhead"><button class="back" onclick="go(\'stat\')">'+icl('back',20)+'</button>'+
+    '<div style="flex:1"><div style="font-weight:800;font-size:16px">'+esc(m.tag)+'</div></div>'+
+    '<button class="spk" onclick="readText(document.querySelector(\'.qtext\').innerText)" title="读题" aria-label="读题">'+icl('spk',21,'#4F6EF7')+'</button>'+
+    '<button class="spk" onclick="reportDoubt(\''+id+'\',\'stat\')" title="有疑问/报错" aria-label="有疑问">'+icl('flag',19,'#E11D48')+'</button></div>';
+  h+='<div class="card"><div class="qmeta"><span class="pill">'+esc(m.tag)+'</span><span class="pill lv'+m.lv+'">'+['','基础','进阶','挑战'][m.lv]+'</span></div>';
+  h+='<div class="qtext">'+m.q.replace(/\n/g,'<br>')+'</div>';
+  if(m.svg) h+='<div class="qsvg">'+m.svg+'</div>';
+  h+='<div class="mwhy"><span class="lbl">'+icl('bulb',15,'#B7791F')+' 怎么读这张图（原理）</span>'+m.h1+'</div>';
+  if(!rev) h+='<div class="btnrow" style="margin-top:12px"><button class="btn" onclick="revealStat(\''+id+'\')">显示答案与讲解</button></div>';
+  else{
+    h+='<div class="msol"><span class="lbl">'+icl('chk',15,'#15803D')+' 答案与结论</span>'+m.sol+'</div>';
+    h+='<div class="hintbox h2b"><span class="lbl">关键一步</span>'+m.h2+'</div>';
+  }
+  h+='<div class="btnrow" style="margin-top:16px"><button class="btn '+(ok?'line':'')+'" onclick="markStat(\''+id+'\')">'+(ok?icl('chk',18,'#16A34A')+' 已掌握（点取消）':'我学会了，标记掌握')+'</button></div></div>';
+  $('#main').innerHTML=h; window.scrollTo(0,0);
+}
+function revealStat(id){ STAT_REVEAL[id]=1; showStat(id); }
+function markStat(id){
+  S.mastered=S.mastered||{};
+  if(S.mastered[id]){ delete S.mastered[id]; }
+  else { S.mastered[id]=true; S.points+=5; }
+  save(); showStat(id);
+}
 /* 有疑问 / 报错：孩子做到某题觉得不对，一键记录，家长复核（防错静默传播的安全网） */
 function reportDoubt(qid,cat,qtext){
   S.doubts=S.doubts||[];
@@ -1089,6 +1267,7 @@ function clearDoubt(i){
 }
 /* ---------------- 通用答题引擎 ---------------- */
 let QZ=null;
+let STAT_REVEAL={};
 function startQuiz(cat,ids,title){
   let list;
   if(ids) list=ids.map(i=>ALLQ[i]).filter(Boolean);
