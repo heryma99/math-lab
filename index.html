@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#4F6EF7">
+<title>数学思维台 · 小升初</title>
+<style>
+:root{
+  --bg:#F2F5FD; --card:#fff; --ink:#17224D; --sub:#6B7A99;
+  --pri:#4F6EF7; --pri-l:#EDF1FF; --pri-d:#3550D8;
+  --ok:#16A34A; --ok-l:#E8F8EE;
+  --warn:#F97316; --warn-l:#FFF1E6;
+  --bad:#E11D48; --bad-l:#FFECF0;
+  --gold:#F5A524; --line:#E3E8F5; --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;
+  padding-bottom:calc(72px + env(safe-area-inset-bottom));
+}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.2px}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;font-size:16px}
+input,select,textarea{font-family:inherit;font-size:17px;color:var(--ink)}
+.wrap{max-width:960px;margin:0 auto;padding:0 14px}
+.hide{display:none !important}
+
+/* ---------- 顶栏 ---------- */
+.top{background:linear-gradient(135deg,#4F6EF7,#6D5BF5 55%,#8B5CF6);color:#fff;padding:14px 0 18px;
+  border-radius:0 0 24px 24px;box-shadow:0 6px 24px rgba(79,110,247,.25)}
+.top .row{display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:800}
+.brand svg{flex:0 0 auto}
+.spacer{flex:1}
+.mchip{display:flex;background:rgba(255,255,255,.18);border-radius:999px;padding:3px;gap:2px}
+.mchip button{padding:7px 14px;border-radius:999px;font-size:14px;font-weight:700;color:#fff;opacity:.8;min-height:38px}
+.mchip button.on{background:#fff;color:var(--pri);opacity:1}
+.hud{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.hud .hitem{background:rgba(255,255,255,.16);border-radius:13px;padding:8px 12px;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700}
+.hud .hitem b{font-size:18px}
+
+/* ---------- 卡片 ---------- */
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-top:14px;box-shadow:0 2px 12px rgba(23,34,77,.06)}
+.card>h3{display:flex;align-items:center;gap:8px;font-size:17px;margin-bottom:4px}
+.muted{color:var(--sub);font-size:14px}
+.sep{height:1px;background:var(--line);margin:12px 0}
+
+/* ---------- 按钮 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:50px;padding:0 18px;
+  border-radius:14px;background:var(--pri);color:#fff;font-weight:700;font-size:16px;transition:.15s;border:2px solid transparent}
+.btn:active{transform:scale(.97)}
+.btn.sm{min-height:44px;padding:0 14px;font-size:15px;border-radius:12px}
+.btn.ghost{background:var(--pri-l);color:var(--pri)}
+.btn.line{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn.ok{background:var(--ok)}
+.btn.warn{background:var(--warn)}
+.btn.bad{background:var(--bad)}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- 今天要处理 ---------- */
+.today{background:linear-gradient(160deg,#FFFDF8,#FFF7EC);border:2px solid #FFE2BF}
+.tlist{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+.titem{display:flex;align-items:center;gap:11px;background:#fff;border-radius:13px;padding:11px 12px;border:1px solid var(--line)}
+.titem.over{border-color:#FFC2CE;background:var(--bad-l)}
+.titem .ic{width:36px;height:36px;border-radius:11px;background:var(--pri-l);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.titem.over .ic{background:#FFDCE4}
+.titem .tx{flex:1;min-width:0}
+.titem .tx .t1{font-weight:700;font-size:15px}
+.titem .tx .t2{font-size:12.5px;color:var(--sub)}
+.tag-over{display:inline-block;background:var(--bad);color:#fff;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;margin-left:6px;vertical-align:1px}
+.allclear{text-align:center;padding:16px 8px;color:var(--ok);font-weight:700}
+
+/* ---------- 模块入口 ---------- */
+.mods{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.mod{background:var(--card);border-radius:var(--r);padding:15px;text-align:left;box-shadow:0 2px 12px rgba(23,34,77,.06);
+  border:2px solid transparent;transition:.15s;position:relative;overflow:hidden}
+.mod:active{transform:scale(.98)}
+.mod .mi{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;margin-bottom:9px}
+.mod h4{font-size:16px}
+.mod p{margin:3px 0 0;font-size:12.5px;color:var(--sub);line-height:1.45}
+.mod .bar{height:6px;border-radius:99px;background:#EEF1F8;margin-top:10px;overflow:hidden}
+.mod .bar i{display:block;height:100%;border-radius:99px;transition:.4s}
+.mod .pct{font-size:11.5px;color:var(--sub);margin-top:5px;font-weight:600}
+
+/* ---------- 答题区 ---------- */
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.qhead .back{width:42px;height:42px;border-radius:12px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.qmeta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:8px;background:var(--pri-l);color:var(--pri)}
+.pill.lv1{background:var(--ok-l);color:var(--ok)}
+.pill.lv2{background:var(--warn-l);color:var(--warn)}
+.pill.lv3{background:var(--bad-l);color:var(--bad)}
+.qtext{font-size:18px;font-weight:600;line-height:1.7;margin:6px 0 12px;white-space:pre-wrap}
+.qsvg{display:flex;justify-content:center;background:#FAFBFF;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;overflow-x:auto}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:11px;min-height:54px;padding:10px 14px;border-radius:14px;background:#fff;
+  border:2px solid var(--line);text-align:left;font-size:16.5px;font-weight:600;width:100%}
+.opt .k{width:28px;height:28px;border-radius:9px;background:#F0F3FA;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--sub);flex:0 0 auto}
+.opt.pick{border-color:var(--pri);background:var(--pri-l)}
+.opt.pick .k{background:var(--pri);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-l)}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-l)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.ansbox{display:flex;gap:10px;align-items:center}
+.ansbox input{flex:1;min-height:54px;border:2px solid var(--line);border-radius:14px;padding:0 14px;font-size:20px;font-weight:700;outline:none;background:#fff;width:100%}
+.ansbox input:focus{border-color:var(--pri)}
+
+.hintbox{margin-top:12px;border-radius:14px;padding:12px 13px;font-size:15px;line-height:1.65}
+.h1b{background:#F1F7FF;border-left:4px solid #60A5FA}
+.h2b{background:#FFF7E8;border-left:4px solid var(--gold)}
+.solb{background:var(--ok-l);border-left:4px solid var(--ok)}
+.hintbox b{color:var(--pri-d)}
+.hintbox .lbl{font-weight:800;font-size:13px;display:block;margin-bottom:3px;opacity:.75}
+.res{margin-top:12px;border-radius:14px;padding:13px;font-weight:700;display:flex;align-items:center;gap:9px}
+.res.y{background:var(--ok-l);color:var(--ok)}
+.res.n{background:var(--bad-l);color:var(--bad)}
+
+/* 进度点 */
+.dots{display:flex;gap:5px;flex:1;flex-wrap:wrap}
+.dots i{width:9px;height:9px;border-radius:99px;background:#DDE3F0;display:block}
+.dots i.y{background:var(--ok)}
+.dots i.n{background:var(--bad)}
+.dots i.cur{background:var(--pri);transform:scale(1.35)}
+
+/* 速算 */
+.calcq{font-size:38px;font-weight:800;text-align:center;padding:18px 0;letter-spacing:1px}
+.timerbar{height:8px;background:#EEF1F8;border-radius:99px;overflow:hidden}
+.timerbar i{display:block;height:100%;background:var(--pri);transition:1s linear}
+.numpad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.numpad button{min-height:56px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:22px;font-weight:700}
+.numpad button:active{background:var(--pri-l)}
+.tipcard{background:linear-gradient(135deg,#FFF8E7,#FFF1D6);border:2px solid #FFE0A3;border-radius:var(--r);padding:14px;margin-top:12px}
+.tipcard .tt{font-weight:800;color:#B45309;display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.tipcard code{background:#fff;padding:1px 6px;border-radius:6px;font-size:15px;font-weight:700;color:#B45309}
+
+/* 数独 */
+.sud{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;max-width:260px;margin:0 auto;background:var(--ink);padding:3px;border-radius:12px}
+.sud button{aspect-ratio:1;background:#fff;font-size:24px;font-weight:800;border-radius:6px;display:flex;align-items:center;justify-content:center;min-height:52px}
+.sud button.fixed{background:#EEF1F8;color:var(--sub)}
+.sud button.sel{background:var(--pri);color:#fff}
+.sud button.err{background:var(--bad-l);color:var(--bad)}
+.sudpad{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.sudpad button{width:54px;height:54px;border-radius:14px;background:#fff;border:2px solid var(--line);font-size:22px;font-weight:800}
+
+/* 桥 */
+.bridge{border-radius:var(--r);padding:14px;background:#fff;border:2px solid var(--line);margin-top:11px}
+.bridge.done{border-color:var(--ok);background:var(--ok-l)}
+.bridge h4{display:flex;align-items:center;gap:8px;font-size:16px}
+.b-no{width:30px;height:30px;border-radius:10px;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex:0 0 auto}
+.bridge.done .b-no{background:var(--ok)}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:9px;align-items:stretch;margin:11px 0}
+.vs .side{background:#F7F9FE;border-radius:13px;padding:11px;font-size:14px;line-height:1.6}
+.vs .side .st{font-size:11.5px;font-weight:800;letter-spacing:.5px;margin-bottom:5px;opacity:.7}
+.vs .side.l{border:1.5px solid #C7D7FF}
+.vs .side.r{border:1.5px solid #FFD9B8;background:#FFFAF4}
+.vs .arw{display:flex;align-items:center;color:var(--warn)}
+
+/* 错题本 */
+.wrow{display:flex;gap:11px;align-items:center;padding:11px;border-radius:13px;background:#fff;border:1px solid var(--line);margin-top:9px}
+.wrow.due{border-color:#FFC2CE;background:var(--bad-l)}
+.wrow .wt{flex:1;min-width:0}
+.wrow .wt .a{font-weight:700;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wrow .wt .b{font-size:12px;color:var(--sub)}
+.stage{display:flex;gap:3px}
+.stage i{width:7px;height:7px;border-radius:99px;background:#DDE3F0}
+.stage i.on{background:var(--ok)}
+
+/* 表格/统计 */
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#F7F9FE;border-radius:13px;padding:12px;text-align:center}
+.stat b{display:block;font-size:23px;line-height:1.25}
+.stat span{font-size:12px;color:var(--sub)}
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
+.heat i{aspect-ratio:1;border-radius:6px;background:#EDF0F7}
+.field{margin-top:11px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:5px}
+.field input,.field select{width:100%;min-height:50px;border:2px solid var(--line);border-radius:13px;padding:0 13px;outline:none;background:#fff}
+.field input:focus,.field select:focus{border-color:var(--pri)}
+
+/* 底部导航 */
+.bottom{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:60}
+.bottom button{flex:1;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:11px;font-weight:700;color:var(--sub);border-radius:12px}
+.bottom button.on{color:var(--pri);background:var(--pri-l)}
+
+/* 弹层 */
+.mask{position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:18px;z-index:100}
+.modal{background:#fff;border-radius:20px;padding:20px;width:100%;max-width:400px;max-height:86vh;overflow:auto}
+.modal h3{margin-bottom:8px}
+.toast{position:fixed;left:50%;top:22%;transform:translateX(-50%);background:rgba(23,34,77,.94);color:#fff;
+  padding:13px 20px;border-radius:14px;font-weight:700;z-index:200;font-size:15px;max-width:82vw;text-align:center}
+.banner{background:var(--warn-l);border:1.5px solid #FFCF9E;color:#9A3412;border-radius:13px;padding:10px 12px;
+  font-size:13.5px;font-weight:600;margin-top:12px;display:flex;align-items:center;gap:8px}
+.lock{text-align:center;padding:30px 10px}
+.pin{display:flex;gap:9px;justify-content:center;margin:16px 0}
+.pin input{width:54px;height:62px;text-align:center;font-size:26px;font-weight:800;border:2px solid var(--line);border-radius:14px;outline:none}
+.pin input:focus{border-color:var(--pri)}
+.rw{display:flex;align-items:center;gap:10px;padding:11px;background:#fff;border:1px solid var(--line);border-radius:13px;margin-top:9px}
+.rw .rn{flex:1}
+.rw .rc{font-weight:800;color:var(--gold);display:flex;align-items:center;gap:4px}
+
+@media(max-width:640px){
+  .mods{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr 1fr}
+  .vs{grid-template-columns:1fr;gap:6px}
+  .vs .arw{justify-content:center;transform:rotate(90deg);height:22px}
+  .calcq{font-size:32px}
+  .qtext{font-size:17px}
+}
+@media(min-width:641px){ .numpad{max-width:320px;margin-left:auto;margin-right:auto} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="row">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="#fff" stroke-width="1.8"/><path d="M6.5 9h5M9 6.5v5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M13.5 15h4M13.5 12.2h4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M6.2 15.6l3.4-3.4M6.2 12.2l3.4 3.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>数学思维台</span>
+      </div>
+      <div class="spacer"></div>
+      <div class="mchip">
+        <button id="tabKid" class="on" onclick="setMode('kid')">孩子</button>
+        <button id="tabPar" onclick="setMode('par')">家长</button>
+      </div>
+    </div>
+    <div class="hud" id="hud"></div>
+  </div>
+</header>
+
+<main class="wrap" id="main"></main>
+
+<nav class="bottom" id="bottom"></nav>
+
+<script>
+/* ==========================================================
+   数学思维台 · 小升初  |  单文件 · 零外链 · 数据存本地
+   方法论：新加坡 CPA（图解优先）+ 三级提示 + 举一反三错题闭环
+   ========================================================== */
+
+/* ---------------- 图标（内联 SVG，不用 emoji） ---------------- */
+const IC = {
+  bolt:'<path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/>',
+  cube:'<path d="M12 2.6l8.2 4.7v9.4L12 21.4 3.8 16.7V7.3L12 2.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3.8 7.3L12 12l8.2-4.7M12 12v9.4" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  bulb:'<path d="M9 18h6M10 21h4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/><path d="M12 2.8a6.2 6.2 0 00-3.6 11.3c.5.4.8 1 .8 1.6V16h5.6v-.3c0-.6.3-1.2.8-1.6A6.2 6.2 0 0012 2.8z" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  bridge:'<path d="M2.5 16.5c4 0 4-7 9.5-7s5.5 7 9.5 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M2.5 16.5v3.5M21.5 16.5V20M8 12.6V20M16 12.6V20M12 9.6V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+  star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1L3.2 9.4l6.1-.8L12 3z"/>',
+  fire:'<path d="M12 2.5s1 3.2-1.4 5.3C8.4 9.7 6 11.3 6 14.6A6 6 0 0018 15c0-4-3-5.4-3-8.4 0 0-1.6 1.4-1.6 3.2 0 0-1.9-3.6-1.4-7.3z"/>',
+  down:'<path d="M12 3.5v12m0 0l-4.4-4.4M12 15.5l4.4-4.4M4 19.5h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+  up:'<path d="M12 20.5v-12m0 0L7.6 12.9M12 8.5l4.4 4.4M4 4.5h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+  lock:'<rect x="4.5" y="10" width="15" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7.5a4 4 0 018 0V10" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  chk:'<path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+  back:'<path d="M14.5 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  home:'<path d="M3.5 10.5L12 3.5l8.5 7V20a1 1 0 01-1 1h-15a1 1 0 01-1-1v-9.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  book:'<path d="M4 4.5h6a3 3 0 013 3V20a2.6 2.6 0 00-2.6-2.5H4V4.5z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M20 4.5h-6a3 3 0 00-3 3V20a2.6 2.6 0 012.6-2.5H20V4.5z" fill="none" stroke="currentColor" stroke-width="1.7"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+  gift:'<rect x="3" y="8.5" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12.5h18M12 8.5V20.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5S10.5 3.5 8 4.2s-1 4.3 4 4.3zM12 8.5S13.5 3.5 16 4.2s1 4.3-4 4.3z" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+  gear:'<circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.6v2.6M12 18.8v2.6M21.4 12h-2.6M5.2 12H2.6M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8M18.6 18.6l-1.8-1.8M7.2 7.2L5.4 5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  clock:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5.3l3.4 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  arrow:'<path d="M4 12h15m0 0l-5-5m5 5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+function ic(n,s,c){return '<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="'+(c||'currentColor')+'" style="flex:0 0 auto">'+IC[n]+'</svg>';}
+function icl(n,s,c){return '<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" style="color:'+(c||'currentColor')+';flex:0 0 auto">'+IC[n]+'</svg>';}
+
+/* ---------------- 工具 ---------------- */
+const $=s=>document.querySelector(s);
+const KEY='wb_mathlab_v1';
+const D=d=>{const x=d||new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};
+const shift=(ds,n)=>{const d=new Date(ds+'T00:00:00');d.setDate(d.getDate()+n);return D(d);};
+const today=()=>D();
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toast(m,ms){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),ms||1600);}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+/* ==========================================================
+   题库
+   每题：id / cat / tag / lv / q / svg / type / opts / ans
+        / h1 提示一(指方向) / h2 提示二(关键一步) / sol 完整图解讲解
+   ========================================================== */
+
+/* --- 速算秘诀卡（做题前先给"看得懂的招"） --- */
+const TIPS=[
+ {t:'凑整法',d:'加减法先凑成整十整百，再补差。<code>98+47 = 100+47-2 = 145</code>'},
+ {t:'两位数×11',d:'两头拉开，中间放和。<code>34×11 → 3_(3+4)_4 = 374</code>（中间满十向前进一）'},
+ {t:'尾数是5的平方',d:'十位数×(它+1)，后面接25。<code>35² → 3×4=12 → 1225</code>'},
+ {t:'×25 和 ×125',d:'<code>×25 = ×100÷4</code>，<code>×125 = ×1000÷8</code>。如 36×25 = 3600÷4 = 900'},
+ {t:'乘法分配律',d:'看到 99、101 就拆开。<code>99×36 = 100×36-36 = 3564</code>'},
+ {t:'常用分数小数表',d:'<code>1/2=.5　1/4=.25　3/4=.75　1/5=.2　1/8=.125　3/8=.375　1/20=.05</code>'},
+ {t:'等差数列求和',d:'<code>(首+末)×项数÷2</code>。1+2+…+100 = (1+100)×100÷2 = 5050'},
+ {t:'除法变乘法',d:'除以一个数 = 乘它的倒数。<code>÷0.25 = ×4</code>，<code>÷0.5 = ×2</code>'},
+ {t:'裂项相消',d:'<code>1/(n×(n+1)) = 1/n − 1/(n+1)</code>。1/2+1/6+1/12 = 1−1/4 = 3/4'},
+ {t:'负数入门（初中预告）',d:'欠钱记作负数。<code>(−3)+5 = 2</code>：先欠3块，再得5块，还剩2块。'}
+];
+
+/* --- 模块1B：找规律（归纳思维） --- */
+const Q_RULE=[
+{id:'r1',cat:'rule',tag:'倍数规律',lv:1,q:'找规律填空：\n2, 4, 8, 16, (  ), 64',type:'input',ans:'32',
+ h1:'别看加了多少，试试"后一个 ÷ 前一个"。',
+ h2:'4÷2=2，8÷4=2，16÷8=2 —— 每次都在乘同一个数。',
+ sol:'每次 ×2。所以 16×2 = <b>32</b>。<br>这类叫<b>等比数列</b>，初中会正式学。判断口诀：加不出来就试乘。'},
+{id:'r2',cat:'rule',tag:'平方数',lv:1,q:'找规律填空：\n1, 4, 9, 16, (  ), 36',type:'input',ans:'25',
+ h1:'差是 3、5、7…… 差在变大。换个角度：这些数是不是"某个数乘自己"？',
+ h2:'1=1×1，4=2×2，9=3×3，16=4×4。第5个呢？',
+ sol:'第 n 个 = n×n。第5个 = 5×5 = <b>25</b>。<br>把平方数背下来对初中极有用：1,4,9,16,25,36,49,64,81,100,121,144。'},
+{id:'r3',cat:'rule',tag:'斐波那契',lv:2,q:'找规律填空：\n1, 1, 2, 3, 5, 8, (  )',type:'input',ans:'13',
+ h1:'试试把相邻两个数加起来，看看等于谁。',
+ h2:'1+1=2，1+2=3，2+3=5，3+5=8 —— 每个数是前两个数之和。',
+ sol:'5+8 = <b>13</b>。这是著名的<b>斐波那契数列</b>，向日葵花盘、松果的螺旋数都是它。'},
+{id:'r4',cat:'rule',tag:'差的规律',lv:2,q:'找规律填空：\n100, 96, 88, 76, (  )',type:'input',ans:'60',
+ h1:'先把每两个数之间"差多少"写在下面一行。',
+ h2:'差依次是 4、8、12 —— 下一个差应该是 16。',
+ sol:'差为 4,8,12,<b>16</b>，所以 76−16 = <b>60</b>。<br><b>通法：一层看不出规律，就做"差"，再看差的规律（二阶差分）。</b>'},
+{id:'r5',cat:'rule',tag:'三角形数',lv:2,q:'找规律填空：\n1, 3, 6, 10, 15, (  )',type:'input',ans:'21',
+ svg:'<svg width="300" height="90" viewBox="0 0 300 90"><g fill="#4F6EF7"><circle cx="20" cy="70" r="6"/></g><g fill="#4F6EF7"><circle cx="70" cy="58" r="6"/><circle cx="58" cy="76" r="6"/><circle cx="82" cy="76" r="6"/></g><g fill="#4F6EF7"><circle cx="140" cy="46" r="6"/><circle cx="128" cy="64" r="6"/><circle cx="152" cy="64" r="6"/><circle cx="116" cy="82" r="6"/><circle cx="140" cy="82" r="6"/><circle cx="164" cy="82" r="6"/></g><g fill="#F97316"><circle cx="235" cy="34" r="6"/><circle cx="223" cy="52" r="6"/><circle cx="247" cy="52" r="6"/><circle cx="211" cy="70" r="6"/><circle cx="235" cy="70" r="6"/><circle cx="259" cy="70" r="6"/><circle cx="199" cy="88" r="6" opacity=".35"/><circle cx="223" cy="88" r="6" opacity=".35"/><circle cx="247" cy="88" r="6" opacity=".35"/><circle cx="271" cy="88" r="6" opacity=".35"/></g><text x="20" y="20" font-size="13" fill="#6B7A99">1</text><text x="66" y="20" font-size="13" fill="#6B7A99">1+2=3</text><text x="120" y="20" font-size="13" fill="#6B7A99">1+2+3=6</text><text x="205" y="16" font-size="13" fill="#F97316">每层多一个点</text></svg>',
+ h1:'看图：每次是不是多了一整排点？',
+ h2:'1、+2、+3、+4、+5……第6个要加 6。',
+ sol:'15+6 = <b>21</b>。第 n 个 = 1+2+…+n = <b>n(n+1)÷2</b>。<br>这叫<b>三角形数</b>，也是"握手问题""连线问题"的同一个公式。'},
+{id:'r6',cat:'rule',tag:'火柴棒·归纳到代数',lv:2,q:'用火柴棒摆一排正方形（共边）：\n摆 1 个用 4 根，2 个用 7 根，3 个用 10 根。\n那么摆 20 个正方形要几根？',type:'input',ans:'61',
+ svg:'<svg width="320" height="70" viewBox="0 0 320 70"><g stroke="#4F6EF7" stroke-width="4" stroke-linecap="round"><rect x="14" y="18" width="36" height="36" fill="none"/></g><g stroke="#4F6EF7" stroke-width="4" stroke-linecap="round" fill="none"><rect x="100" y="18" width="36" height="36"/><path d="M136 18h36v36h-36"/></g><g stroke="#4F6EF7" stroke-width="4" stroke-linecap="round" fill="none"><rect x="212" y="18" width="36" height="36"/><path d="M248 18h36v36h-36M284 18h20v36h-20"/></g><text x="20" y="14" font-size="12" fill="#6B7A99">4根</text><text x="118" y="14" font-size="12" fill="#6B7A99">7根</text><text x="240" y="14" font-size="12" fill="#6B7A99">10根</text></svg>',
+ h1:'第一个正方形要 4 根，之后每多一个正方形，只需要再添几根？',
+ h2:'每多一个只加 3 根（因为共用一条边）。20 个 = 4 + 3×19。',
+ sol:'4 + 3×19 = <b>61</b> 根。<br>写成字母：n 个正方形要 <b>3n+1</b> 根（先给 1 根竖线打底，每个正方形再加 3 根）。<br><b>这就是"用字母表示数"——从小学找规律直通初中代数。</b>'},
+{id:'r7',cat:'rule',tag:'递推规律',lv:2,q:'找规律填空：\n3, 7, 15, 31, (  )',type:'input',ans:'63',
+ h1:'差是 4、8、16，在翻倍。也可以试试"×2 再加个什么"。',
+ h2:'3×2+1=7，7×2+1=15，15×2+1=31。',
+ sol:'31×2+1 = <b>63</b>。<br>另一个视角：3,7,15,31,63 = 2²−1, 2³−1, 2⁴−1, 2⁵−1, 2⁶−1。<b>一题两解，说明你真懂了。</b>'},
+{id:'r8',cat:'rule',tag:'图形规律',lv:1,q:'一串珠子按规律排列：\n△ ○ ○ △ ○ ○ △ ○ ○ …\n第 20 颗珠子是什么？',type:'choice',opts:['△（三角）','○（圆）','无法确定'],ans:1,
+ h1:'这串珠子每几颗重复一次？',
+ h2:'每 3 颗一组（△○○）。20 ÷ 3 = 6 组余 2。',
+ sol:'20÷3 = 6……2，余 2 表示落在第 7 组的第 2 个，也就是 <b>○</b>。<br><b>周期问题万能三步：①找出周期长度 ②除法取余数 ③余数几就是组内第几个（余 0 看最后一个）。</b>'},
+{id:'r9',cat:'rule',tag:'数字之美',lv:2,q:'观察这组算式：\n1×1 = 1\n11×11 = 121\n111×111 = 12321\n那么 1111×1111 = ?',type:'input',ans:'1234321',
+ h1:'看结果的形状：是不是先升上去再降下来？',
+ h2:'有几个 1，就升到几再降回来。4 个 1 → 升到 4。',
+ sol:'<b>1234321</b>。规律：n 个 1 相乘，结果是 1234…n…4321。<br>这类题的价值不在答案，在于让你相信：<b>数学是有花纹的，不是一堆乱码。</b>'},
+{id:'r10',cat:'rule',tag:'周期·日期',lv:2,q:'今天是星期三，那么再过 100 天是星期几？',type:'choice',opts:['星期一','星期三','星期五','星期日'],ans:2,
+ h1:'一星期 7 天一个周期，所以只关心 100 除以 7 的余数。',
+ h2:'100 ÷ 7 = 14……2，余 2 表示往后推 2 天。',
+ sol:'星期三往后 2 天 = <b>星期五</b>。<br>周期问题的核心永远是<b>取余数</b>，跟数字多大无关。'},
+{id:'r11',cat:'rule',tag:'归纳·连线',lv:3,q:'平面上有 8 个点，任意三点不在一条直线上。\n把每两点都连一条线段，一共能连多少条？',type:'input',ans:'28',
+ h1:'先从小的试：2 个点 1 条，3 个点 3 条，4 个点 6 条…… 眼熟吗？',
+ h2:'正是三角形数！公式 n(n−1)÷2。',
+ sol:'8×7÷2 = <b>28</b> 条。<br>为什么要 ÷2？每个点都能连出 7 条，8×7=56，但每条线被数了<b>两次</b>（A→B 和 B→A），所以要除以 2。<br>同一个公式还能解：<b>握手问题、单循环比赛场次</b>。'},
+{id:'r12',cat:'rule',tag:'找规律·分数',lv:3,q:'计算：1/2 + 1/6 + 1/12 + 1/20 = ?（结果写成 a/b 形式，如 3/4）',type:'input',ans:['4/5','0.8'],
+ h1:'分母 2=1×2，6=2×3，12=3×4，20=4×5 —— 有花纹！',
+ h2:'1/(n×(n+1)) = 1/n − 1/(n+1)。试着把每一项都拆开。',
+ sol:'拆开后：(1−1/2)+(1/2−1/3)+(1/3−1/4)+(1/4−1/5)<br>中间全部相消，只剩 1 − 1/5 = <b>4/5</b>。<br>这叫<b>裂项相消</b>，是小升初压轴的常客。'}
+];
+
+/* --- 模块2：图形空间站 --- */
+const Q_GEO=[
+{id:'g1',cat:'geo',tag:'立体·数方块',lv:1,q:'下图由同样大的小正方体堆成（没有悬空的方块）。\n一共有多少个小正方体？',type:'input',ans:'6',
+ svg:'<svg width="260" height="170" viewBox="0 0 260 170"><g stroke="#3550D8" stroke-width="1.6" stroke-linejoin="round">'+
+ [[60,110],[100,110],[140,110],[60,86],[100,86],[60,62]].map(p=>'<g transform="translate('+p[0]+','+p[1]+')"><path d="M0 12l20-12 20 12v24l-20 12-20-12z" fill="#DCE4FF"/><path d="M0 12l20 12 20-12" fill="none"/><path d="M20 24v24" fill="none"/><path d="M0 12l20-12 20 12-20 12z" fill="#8FA8FF"/></g>').join('')+
+ '</g><text x="150" y="150" font-size="12" fill="#6B7A99">提示：分层数一数</text></svg>',
+ h1:'一层一层数：最下面一层几个？中间一层几个？最上面几个？',
+ h2:'底层 3 个，中层 2 个，顶层 1 个。',
+ sol:'3+2+1 = <b>6</b> 个。<br><b>数立体图形的铁律：按"层"数，不要按"看见的面"数</b>，被挡住的也要算，悬空的不存在。'},
+{id:'g2',cat:'geo',tag:'正方体展开图',lv:2,q:'把下面这个展开图折成正方体，和「A」面相对的是哪个面？',type:'choice',opts:['B','C','D'],ans:1,
+ svg:'<svg width="260" height="200" viewBox="0 0 260 200"><g stroke="#3550D8" stroke-width="1.8" fill="#EDF1FF">'+
+ '<rect x="70" y="20" width="44" height="44"/><rect x="26" y="64" width="44" height="44"/><rect x="70" y="64" width="44" height="44"/><rect x="114" y="64" width="44" height="44"/><rect x="70" y="108" width="44" height="44"/><rect x="70" y="152" width="44" height="44"/></g>'+
+ '<g font-size="20" font-weight="700" fill="#17224D" text-anchor="middle">'+
+ '<text x="92" y="50">A</text><text x="48" y="94">B</text><text x="92" y="94">E</text><text x="136" y="94">D</text><text x="92" y="138">C</text><text x="92" y="182">F</text></g></svg>',
+ h1:'在展开图里，<b>隔一个格子</b>的两个面折起来才是相对面（"隔一相对"）。',
+ h2:'竖着看这一列：A、E、C、F。A 和 E 相邻，A 隔着 E 对着的是 C。',
+ sol:'答案是 <b>C</b>。<br><b>展开图口诀：</b><br>① 同一行/同一列中<b>隔一个</b>的是相对面（A—C，E—F）<br>② "Z"字形两端的两个面也相对（B—D）<br>③ 相邻的面永远不可能相对。'},
+{id:'g3',cat:'geo',tag:'三视图',lv:2,q:'一个立体图形由 4 个小正方体组成，摆成"L"形（底层横排 3 个，最左边那个上面再放 1 个）。\n从<b>正面</b>看到的形状是？',type:'choice',opts:['3 个正方形横排','一个 2×2 的正方形','左边高一格的"L"形（4 格）','一个竖排 3 格'],ans:2,
+ svg:'<svg width="240" height="130" viewBox="0 0 240 130"><g stroke="#3550D8" stroke-width="1.6" stroke-linejoin="round">'+
+ [[30,80],[70,80],[110,80],[30,56]].map(p=>'<g transform="translate('+p[0]+','+p[1]+')"><path d="M0 12l20-12 20 12v24l-20 12-20-12z" fill="#DCE4FF"/><path d="M0 12l20-12 20 12-20 12z" fill="#8FA8FF"/><path d="M20 24v24M0 12l20 12 20-12" fill="none"/></g>').join('')+
+ '</g><path d="M175 30v70M160 100h60" stroke="#F97316" stroke-width="1.6"/><g fill="#FFE6D0" stroke="#F97316" stroke-width="1.6"><rect x="175" y="76" width="22" height="22"/><rect x="197" y="76" width="22" height="22"/><rect x="219" y="76" width="18" height="22"/><rect x="175" y="54" width="22" height="22"/></g><text x="176" y="46" font-size="11" fill="#F97316">正面所见</text></svg>',
+ h1:'从正面看，就是把所有方块"压扁"到正前方的一面墙上，能看见的格子都留下。',
+ h2:'底层 3 个压成横排 3 格，左边多出来的那个在左上角。',
+ sol:'是<b>左边高一格的 L 形</b>（共 4 格）。<br><b>三视图口诀：正面看左右+高低，上面看左右+前后，侧面看前后+高低。</b>被挡住的方块只要投影位置有，就要画出格子。'},
+{id:'g4',cat:'geo',tag:'对称',lv:1,q:'下面哪个图形的对称轴最多？',type:'choice',opts:['长方形（非正方形）','正方形','等边三角形','圆'],ans:3,
+ h1:'对称轴 = 对折后能完全重合的那条折痕。',
+ h2:'长方形 2 条，等边三角形 3 条，正方形 4 条，圆呢？',
+ sol:'<b>圆</b>有<b>无数条</b>对称轴（任何一条直径都是）。<br>记牢：长方形 2、等边三角形 3、正方形 4、正 n 边形 n 条、圆无数条。<br><b>注意坑：平行四边形（非菱形矩形）一条对称轴都没有！</b>'},
+{id:'g5',cat:'geo',tag:'面积·割补',lv:2,q:'一个长方形长 10 厘米、宽 6 厘米。\n把它的一个角剪下一个直角三角形（两条直角边分别 4 厘米和 6 厘米），补到另一边，拼成一个平行四边形。\n这个平行四边形的面积是多少平方厘米？',type:'input',ans:'60',
+ svg:'<svg width="280" height="120" viewBox="0 0 280 120"><g stroke="#3550D8" stroke-width="1.8"><rect x="20" y="30" width="90" height="54" fill="#DCE4FF"/></g><text x="52" y="102" font-size="12" fill="#6B7A99">长10 宽6</text><path d="M126 57h26m0 0l-6-6m6 6l-6 6" stroke="#F97316" stroke-width="2" fill="none" stroke-linecap="round"/><g stroke="#16A34A" stroke-width="1.8"><path d="M180 84h90l24-0" fill="none"/><path d="M186 84l18-54h90l-18 54z" fill="#DCF5E4"/></g><text x="200" y="106" font-size="12" fill="#16A34A">剪拼后</text></svg>',
+ h1:'剪下来又补回去，纸片有变多或变少吗？',
+ h2:'面积<b>没有变</b>，还是原来长方形的面积。',
+ sol:'10×6 = <b>60</b> 平方厘米。<br><b>这是几何最重要的思想之一：割补（等积变形）。</b>剪开再拼，面积不变。<br>平行四边形面积公式 = 底×高，正是这样从长方形推出来的。'},
+{id:'g6',cat:'geo',tag:'圆·周长面积',lv:2,q:'一个圆的半径是 4 厘米。（π 取 3.14）\n它的面积比周长的数值大多少？',type:'input',ans:'25.12',
+ h1:'先分别算：周长 C = 2πr，面积 S = πr²。',
+ h2:'C = 2×3.14×4 = 25.12；S = 3.14×16 = 50.24。',
+ sol:'50.24 − 25.12 = <b>25.12</b>。<br><b>易错点：周长和面积单位不同（cm 与 cm²），本来不能比大小，题目问的是"数值"才可以比。</b><br>牢记：C=2πr（一维，×2），S=πr²（二维，平方）。'},
+{id:'g7',cat:'geo',tag:'阴影面积',lv:3,q:'边长 10 厘米的正方形里，画一个最大的圆（内切圆）。\n正方形里、圆外面的阴影部分面积是多少平方厘米？（π 取 3.14）',type:'input',ans:'21.5',
+ svg:'<svg width="180" height="180" viewBox="0 0 180 180"><rect x="30" y="20" width="130" height="130" fill="#FFE0E6"/><circle cx="95" cy="85" r="65" fill="#fff"/><rect x="30" y="20" width="130" height="130" fill="none" stroke="#3550D8" stroke-width="2"/><circle cx="95" cy="85" r="65" fill="none" stroke="#3550D8" stroke-width="2"/><path d="M95 85h65" stroke="#F97316" stroke-width="1.8" stroke-dasharray="4 3"/><text x="118" y="80" font-size="12" fill="#F97316">r=5</text><text x="72" y="170" font-size="12" fill="#6B7A99">边长 10</text></svg>',
+ h1:'阴影 = 大图形 − 小图形。这里大的是正方形，小的是圆。',
+ h2:'最大的内切圆，直径 = 正方形边长 = 10，所以半径 r = 5。',
+ sol:'正方形 10×10 = 100；圆 3.14×5×5 = 78.5<br>阴影 = 100 − 78.5 = <b>21.5</b> 平方厘米。<br><b>阴影面积万能第一步：先问自己"它等于谁减谁"。</b>'},
+{id:'g8',cat:'geo',tag:'表面积·涂色',lv:3,q:'一个 3×3×3 的大正方体，表面全部涂成红色，然后切成 27 个小正方体。\n<b>恰好两个面</b>涂红的小正方体有几个？',type:'input',ans:'12',
+ h1:'两面红 = 正好在<b>棱</b>上（但不在顶角）。',
+ h2:'正方体有 12 条棱，每条棱中间只剩 3−2 = 1 个小方块。',
+ sol:'12 条棱 × 1 = <b>12</b> 个。<br><b>n×n×n 涂色通用公式：</b><br>三面红 = 8（8 个顶角，永远是 8）<br>两面红 = 12(n−2)<br>一面红 = 6(n−2)²<br>没涂到 = (n−2)³<br>这题 n=3：8 + 12 + 6 + 1 = 27 ✓ 一验就知道对不对。'},
+{id:'g9',cat:'geo',tag:'数图形',lv:2,q:'下面这个图（一个大长方形被 2 条竖线分成 3 小格）里，一共能数出多少个长方形？',type:'input',ans:'6',
+ svg:'<svg width="250" height="90" viewBox="0 0 250 90"><rect x="20" y="20" width="210" height="50" fill="#EDF1FF" stroke="#3550D8" stroke-width="2"/><path d="M90 20v50M160 20v50" stroke="#3550D8" stroke-width="2"/><text x="48" y="52" font-size="15" fill="#6B7A99">①</text><text x="118" y="52" font-size="15" fill="#6B7A99">②</text><text x="188" y="52" font-size="15" fill="#6B7A99">③</text></svg>',
+ h1:'按"由几个小格拼成"来分类数，就不会漏也不会重。',
+ h2:'1 格的：3 个；2 格连着的：2 个；3 格全要：1 个。',
+ sol:'3+2+1 = <b>6</b> 个。<br>又是 1+2+3！横着被分成 n 段时，长方形个数 = <b>n(n+1)÷2</b>。<br><b>数图形第一原则：先定分类标准（按大小/按起点），再有序地数。乱数必错。</b>'},
+{id:'g10',cat:'geo',tag:'旋转',lv:2,q:'一个指向<b>正北</b>的箭头，绕中心<b>顺时针</b>旋转 90°，再<b>逆时针</b>旋转 180°。\n最后箭头指向哪里？',type:'choice',opts:['正东','正南','正西','正北'],ans:2,
+ h1:'一步一步来，别想一步到位。先转第一次，画出来。',
+ h2:'北 →（顺时针 90°）→ 东 →（逆时针 180°）→ ?',
+ sol:'北 → 顺时针 90° → <b>东</b>；东 → 逆时针 180° → <b>西</b>。<br><b>旋转题的方法：把方向盘画成十字，一步一画，绝不心算连着转。</b>顺时针 = 北→东→南→西。'},
+{id:'g11',cat:'geo',tag:'长方体',lv:2,q:'一个长方体长 5 厘米、宽 4 厘米、高 3 厘米。\n它的<b>棱长总和</b>是多少厘米？',type:'input',ans:'48',
+ h1:'长方体有 12 条棱，长、宽、高各几条？',
+ h2:'长、宽、高<b>各 4 条</b>。',
+ sol:'(5+4+3)×4 = <b>48</b> 厘米。<br>三件套一起记牢：<br>棱长总和 = <b>(长+宽+高)×4</b><br>表面积 = <b>(长×宽 + 长×高 + 宽×高)×2</b> = 94 cm²<br>体积 = <b>长×宽×高</b> = 60 cm³'},
+{id:'g12',cat:'geo',tag:'等积变形',lv:3,q:'两个三角形<b>底相等、高也相等</b>，但形状完全不同（一个是尖尖的，一个是矮胖的）。\n它们的面积关系是？',type:'choice',opts:['尖的那个大','矮胖的那个大','一样大','无法确定'],ans:2,
+ svg:'<svg width="280" height="110" viewBox="0 0 280 110"><path d="M20 90h90M20 90L48 26l62 64z" fill="#DCE4FF" stroke="#3550D8" stroke-width="2"/><path d="M160 90h90M160 90L250 90 170 26z" fill="#FFE6D0" stroke="#F97316" stroke-width="2"/><path d="M20 90v0" /><path d="M48 26v64" stroke="#3550D8" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M170 26v64" stroke="#F97316" stroke-width="1.4" stroke-dasharray="4 3"/><text x="52" y="20" font-size="11" fill="#3550D8">高相同</text><text x="174" y="20" font-size="11" fill="#F97316">高相同</text><text x="52" y="105" font-size="11" fill="#6B7A99">底相同</text><text x="192" y="105" font-size="11" fill="#6B7A99">底相同</text></svg>',
+ h1:'三角形面积公式里，只出现了哪两个量？',
+ h2:'面积 = 底 × 高 ÷ 2。公式里根本没有"形状"这一项。',
+ sol:'<b>一样大</b>。只要等底等高，面积必然相等，跟胖瘦无关。<br><b>这条叫"等积变形"，是初中几何证明面积题的第一大法宝。</b>顶点在一条平行于底的直线上任意滑动，面积不变。'},
+{id:'g13',cat:'geo',tag:'平移',lv:1,q:'方格纸上，一个图形先向右平移 5 格，再向左平移 2 格，最后向下平移 3 格。\n它相对原来的位置，总共是怎么移动的？',type:'choice',opts:['右 3 格、下 3 格','右 7 格、下 3 格','右 3 格、上 3 格','左 3 格、下 3 格'],ans:0,
+ h1:'左右方向和上下方向<b>分开算</b>，互不干扰。',
+ h2:'左右：右 5 再左 2，净右 3。上下：下 3。',
+ sol:'<b>右 3 格、下 3 格</b>。<br><b>平移的核心：把移动拆成"水平"和"竖直"两个独立方向分别累加，同向相加、反向相减。</b>这正是初中"坐标"和"向量"的雏形——右为正，左为负。'},
+{id:'g14',cat:'geo',tag:'体积·排水法',lv:3,q:'一个长方体水缸，底面是长 20 厘米、宽 10 厘米的长方形。\n把一块石头完全放入水中后，水面上升了 3 厘米。\n这块石头的体积是多少立方厘米？',type:'input',ans:'600',
+ h1:'水为什么会升高？因为石头"抢占"了水的位置。',
+ h2:'上升的那一层水的体积，就等于石头的体积。',
+ sol:'20×10×3 = <b>600</b> 立方厘米。<br><b>排水法：不规则物体体积 = 上升部分水的体积 = 底面积 × 上升高度。</b>（阿基米德两千年前就用这招了。）'}
+];
+
+/* --- 模块3：推理闯关 --- */
+const Q_LOGIC=[
+{id:'l1',cat:'logic',tag:'真假话',lv:2,q:'三个小朋友说：\n甲："我没有拿蛋糕。"\n乙："是丙拿的。"\n丙："乙在说谎。"\n已知<b>只有一个人说了真话</b>，蛋糕是谁拿的？',type:'choice',opts:['甲','乙','丙'],ans:0,
+ h1:'乙和丙的话正好相反 —— 这两个人里必定<b>恰好一个</b>说真话。',
+ h2:'既然真话已经在乙、丙之间了，那甲说的一定是<b>假话</b>。甲说"我没拿"是假的，说明……',
+ sol:'乙丙互相矛盾 → 真话必在他俩之中 → 甲是假话 → "我没拿"为假 → <b>甲拿的</b>。<br>（验证：乙说"丙拿的"为假 ✓，丙说"乙说谎"为真 ✓，恰好一句真话。）<br><b>真假话万能第一招：先找互相矛盾的两句，真话必定藏在里面，其余人全是假话。</b>'},
+{id:'l2',cat:'logic',tag:'逻辑表格',lv:2,q:'小明、小红、小刚分别喜欢篮球、足球、乒乓球中的一种（各不相同）。\n① 小明不喜欢篮球\n② 小红既不喜欢篮球，也不喜欢足球\n小刚喜欢什么？',type:'choice',opts:['篮球','足球','乒乓球'],ans:0,
+ h1:'画一个 3×3 的表格，能确定"不是"的先打叉。',
+ h2:'② 直接锁定小红 = 乒乓球。剩下篮球、足球给小明和小刚，而小明不喜欢篮球。',
+ sol:'小红 = 乒乓球 → 小明只能是足球（他不喜欢篮球）→ 小刚 = <b>篮球</b>。<br><b>逻辑推理题标准打法：画表格，"是"打√，"否"打×，一行一列只能有一个√。哪一行/列只剩一个空格，答案就出来了。</b>'},
+{id:'l3',cat:'logic',tag:'抽屉原理',lv:2,q:'一个抽屉里有<b>黑、白、红</b>三种颜色的袜子各很多只，黑灯瞎火看不见颜色。\n至少要摸出几只，才能<b>保证</b>有 2 只颜色相同？',type:'input',ans:'4',
+ h1:'"保证"= 想最倒霉的情况。最倒霉时，摸出来的会是什么样？',
+ h2:'最倒霉：前 3 只正好黑白红各一只，都不成对。那么第 4 只呢？',
+ sol:'最坏情况前 3 只三色各一，第 4 只无论什么颜色都必然和前面某只配对 → <b>4 只</b>。<br><b>抽屉原理公式：保证有 2 个同类 = 类别数 + 1。</b><br>进阶：保证有 3 只同色 = 3×2+1 = 7 只。<br><b>看到"至少……保证……"，一律往最倒霉的方向想。</b>'},
+{id:'l4',cat:'logic',tag:'年龄问题',lv:2,q:'今年爸爸 35 岁，儿子 7 岁。\n几年后爸爸的年龄正好是儿子的 3 倍？',type:'input',ans:'7',
+ h1:'关键：<b>年龄差永远不变</b>！爸爸永远比儿子大 28 岁。',
+ h2:'到那一年，爸爸是儿子的 3 倍，说明年龄差 28 岁正好相当于儿子年龄的 (3−1)=2 倍。',
+ sol:'那时儿子 = 28 ÷ 2 = 14 岁，所以还要 14 − 7 = <b>7</b> 年。<br>（验证：14 年后? 不对——7 年后爸爸 42、儿子 14，42 = 14×3 ✓）<br><b>年龄问题唯一不变量：差。用"差倍问题"套路——差 ÷ (倍数−1) = 1 倍量。</b>'},
+{id:'l5',cat:'logic',tag:'天平·找次品',lv:3,q:'有 9 个外表一样的小球，其中 1 个稍重一点。\n用天平<b>最少称几次</b>，一定能找出那个重球？',type:'input',ans:'2',
+ h1:'不要两个两个称。想想每称一次，最多能把范围缩到几分之一。',
+ h2:'分成 <b>3 堆</b>（3、3、3）：平衡说明在没上称的那堆，不平衡就在重的那堆。一次就排除掉 6 个。',
+ sol:'<b>2 次</b>。<br>第 1 次：3 vs 3 → 锁定 3 个之内<br>第 2 次：从这 3 个里取 1 vs 1 → 平衡则是剩下那个，否则就是重的那边<br><b>找次品口诀：一律"平均分成三堆"，因为天平有三种结果（左重/右重/平衡），每次能筛掉 2/3。</b><br>规律：n ≤ 3 → 1 次，n ≤ 9 → 2 次，n ≤ 27 → 3 次。'},
+{id:'l6',cat:'logic',tag:'鸡兔同笼',lv:2,q:'笼子里有鸡和兔一共 10 只，数腿一共 28 条。\n兔子有几只？',type:'input',ans:'4',
+ svg:'<svg width="290" height="100" viewBox="0 0 290 100"><text x="8" y="22" font-size="12.5" fill="#6B7A99">假设全是鸡（每只 2 条腿）：</text><g fill="#8FA8FF">'+Array.from({length:10},(_,i)=>'<rect x="'+(12+i*26)+'" y="32" width="18" height="18" rx="4"/>').join('')+'</g><g stroke="#3550D8" stroke-width="1.6">'+Array.from({length:10},(_,i)=>'<path d="M'+(16+i*26)+' 50v9M'+(26+i*26)+' 50v9"/>').join('')+'</g><text x="8" y="82" font-size="12.5" fill="#F97316">腿只有 20 条，少了 8 条 → 每换一只兔补 2 条 → 换 4 只</text></svg>',
+ h1:'先<b>假设全是鸡</b>，算算腿够不够。',
+ h2:'全是鸡 → 10×2 = 20 条腿，比实际少 8 条。每把一只鸡换成兔，就多 2 条腿。',
+ sol:'(28 − 10×2) ÷ (4 − 2) = 8 ÷ 2 = <b>4</b> 只兔。<br><b>假设法通用公式：兔 = (总腿数 − 头数×2) ÷ 2。</b><br><b>初中衔接预告：</b>设兔 x 只，则鸡 (10−x) 只 → 4x + 2(10−x) = 28 → x = 4。<b>方程一列就完，这就是为什么要学初中代数。</b>'},
+{id:'l7',cat:'logic',tag:'博弈·必胜策略',lv:3,q:'桌上有 21 颗糖，两人轮流拿，每次可以拿 1 颗、2 颗或 3 颗，拿到<b>最后一颗</b>的人获胜。\n你先拿，第一次应该拿几颗才能必胜？',type:'input',ans:'1',
+ h1:'倒着想：如果轮到对手时桌上剩 4 颗，他无论拿 1/2/3，你都能拿完。',
+ h2:'所以要让对手每次面对 4 的倍数：4、8、12、16、20。21 − 20 = ?',
+ sol:'先拿 <b>1</b> 颗，剩 20（4 的倍数）。此后<b>对手拿 a 颗，你就拿 (4−a) 颗</b>，永远把 4 的倍数丢给他，最后一颗必是你拿。<br><b>博弈题通法：从终局倒推，找出"必输局面"（这里是 4 的倍数），想尽办法把它留给对手。</b>'},
+{id:'l8',cat:'logic',tag:'容斥原理',lv:2,q:'班里 40 人，参加数学社的有 25 人，参加科技社的有 18 人，两个都<b>没</b>参加的有 5 人。\n两个社团都参加的有几人？',type:'input',ans:'8',
+ svg:'<svg width="270" height="120" viewBox="0 0 270 120"><circle cx="100" cy="60" r="46" fill="#DCE4FF" fill-opacity=".85" stroke="#3550D8" stroke-width="1.8"/><circle cx="160" cy="60" r="46" fill="#FFE0C4" fill-opacity=".7" stroke="#F97316" stroke-width="1.8"/><text x="66" y="64" font-size="13" fill="#3550D8">数学</text><text x="176" y="64" font-size="13" fill="#B45309">科技</text><text x="118" y="64" font-size="13" font-weight="700" fill="#E11D48">?</text><text x="12" y="112" font-size="11.5" fill="#6B7A99">两个都没参加的 5 人在圈外</text></svg>',
+ h1:'先算至少参加一个社团的有多少人。',
+ h2:'40 − 5 = 35 人至少参加一个。但 25+18 = 43 比 35 多，多出来的正是被数了两遍的人。',
+ sol:'25 + 18 − 35 = <b>8</b> 人。<br><b>容斥原理：|A∪B| = |A| + |B| − |A∩B|。</b>重叠部分被算了两次，要减掉一次。<br>画<b>韦恩图</b>是这类题的标准动作，画出来就不会绕晕。'},
+{id:'l9',cat:'logic',tag:'竖式数字谜',lv:3,q:'在竖式中，A 和 B 代表两个不同的数字：\n　　A B\n＋　B A\n———\n　1 3 2\n那么 A + B 等于多少？',type:'input',ans:'12',
+ h1:'把 AB 写成 10A+B，把 BA 写成 10B+A，加起来看看。',
+ h2:'(10A+B)+(10B+A) = 11A + 11B = 11(A+B) = 132。',
+ sol:'11(A+B) = 132 → A+B = <b>12</b>（比如 A=5,B=7：57+75=132 ✓）。<br><b>数字谜的关键技能：把"数位"翻译成算式（两位数 = 10×十位 + 个位）。</b>这一步一做，谜题立刻变成普通方程 —— 又是初中代数的用武之地。'},
+{id:'l10',cat:'logic',tag:'排除法',lv:2,q:'一个两位数：\n① 个位数字比十位数字大 4\n② 是 3 的倍数\n③ 这个数大于 40\n这个数是多少？',type:'input',ans:'48',
+ h1:'三个条件里，哪一个能一次性列出<b>最少</b>的候选？从它下手。',
+ h2:'满足①的只有 15、26、37、48、59 五个。再用②③去筛。',
+ sol:'第一步（条件①）：15、26、37、48、59<br>第二步（条件③大于 40）：只剩 48、59<br>第三步（条件②是 3 的倍数，看各位数字和）：4+8=12 ✓；5+9=14 ✗<br>答案 <b>48</b>。<br><b>排除法的关键不是"会算"，而是<b>先从限制最强的条件下手</b>，候选越少越省力。</b><br>顺带记牢：<b>各位数字之和能被 3 整除，这个数就是 3 的倍数。</b>'},
+{id:'l11',cat:'logic',tag:'时钟问题',lv:3,q:'钟面上，3 点整时分针和时针的夹角是多少度？',type:'input',ans:'90',
+ h1:'整个钟面 360°，均分成 12 个大格，每个大格多少度？',
+ h2:'360 ÷ 12 = 30° 每格。3 点整时两针相隔 3 格。',
+ sol:'3 × 30 = <b>90</b> 度。<br><b>时钟三个关键速度：</b><br>分针 6°/分钟，时针 0.5°/分钟，每大格 30°。<br>进阶：3 点 10 分时夹角 = |(3×30 + 10×0.5) − 10×6| = |95 − 60| = 35°。'},
+{id:'l12',cat:'logic',tag:'归纳·倒推',lv:2,q:'小猴摘桃子：\n第一天吃掉一半又多 1 个，第二天把剩下的吃掉一半又多 1 个，还剩 3 个。\n原来有几个桃子？',type:'input',ans:'18',
+ h1:'正着算很难，<b>倒着走</b>：从"剩 3 个"往回推。',
+ h2:'第二天开始前：(3+1)×2 = 8 个。第一天开始前呢？',
+ sol:'倒推：<br>第二天前 = (3+1)×2 = 8<br>第一天前 = (8+1)×2 = <b>18</b> 个<br>（正推验证：18 → 吃 9+1=10，剩 8 → 吃 4+1=5，剩 3 ✓）<br><b>还原问题口诀：倒着走，每一步做相反运算（原来减就加回、原来除就乘回）。</b>'}
+];
+
+/* --- 模块4：初中先修桥 --- */
+const BRIDGES=[
+{id:'b1',name:'负数与数轴',sub:'小学：数最小到 0　→　初中：0 左边还有一整个世界',
+ left:'比 0 小的数不存在。<br>3 − 5 "不够减"。',
+ right:'引入<b>负数</b>：3 − 5 = <b>−2</b><br>零下 2℃ 记作 −2℃<br>数轴上 0 的左边全是负数',
+ svg:'<svg width="320" height="72" viewBox="0 0 320 72"><path d="M10 40h300m0 0l-8-5m8 5l-8 5" stroke="#17224D" stroke-width="2" fill="none" stroke-linecap="round"/>'+
+ [-4,-3,-2,-1,0,1,2,3,4].map((n,i)=>{const x=30+i*32;return '<path d="M'+x+' 34v12" stroke="#17224D" stroke-width="'+(n===0?2.4:1.5)+'"/><text x="'+x+'" y="62" font-size="12" text-anchor="middle" fill="'+(n<0?'#E11D48':n===0?'#17224D':'#16A34A')+'" font-weight="'+(n===0?'800':'600')+'">'+n+'</text>';}).join('')+
+ '<text x="30" y="22" font-size="11" fill="#E11D48">负数（欠、冷、下降）</text><text x="200" y="22" font-size="11" fill="#16A34A">正数</text></svg>',
+ key:'<b>三句话吃透负数：</b><br>① 负数就是"反方向"：+ 是进 3 步，− 是退 3 步<br>② <b>相反数</b>：+5 和 −5 到 0 的距离一样，方向相反<br>③ <b>绝对值</b> |−5| = 5，表示"离 0 有多远"，永远不为负',
+ qs:[
+  {id:'b1q1',cat:'bridge',tag:'负数',lv:1,q:'电梯从 3 楼下降 5 层，到了几楼？（地下用负数表示）',type:'input',ans:['-2','−2'],
+   h1:'把楼层画成一条竖着的数轴，1 楼上面是 2 楼，1 楼下面呢？',
+   h2:'3 − 5，先退 3 步到 0（这里当作地面），再退 2 步。',
+   sol:'3 − 5 = <b>−2</b>，即地下 2 层。<br>注意现实中楼层没有 0 层，本题按数轴模型计。<br><b>会读数轴，负数就赢了一半。</b>'},
+  {id:'b1q2',cat:'bridge',tag:'相反数与绝对值',lv:1,q:'−7 的绝对值是多少？',type:'input',ans:'7',
+   h1:'绝对值问的是"离 0 有多远"，距离会是负的吗？',
+   h2:'−7 在数轴上离 0 有 7 格。',
+   sol:'|−7| = <b>7</b>。<br><b>绝对值 = 距离，永远 ≥ 0。</b>|+7| 也等于 7。<br>这是初一第一章最爱考的点。'},
+  {id:'b1q3',cat:'bridge',tag:'有理数加减',lv:2,q:'计算：(−3) + 8 − 10 = ?',type:'input',ans:['-5','−5'],
+   h1:'想成"收支账"：欠 3 元，收 8 元，又花 10 元。',
+   h2:'−3 + 8 = 5，再 5 − 10 = ?',
+   sol:'(−3)+8 = 5；5 − 10 = <b>−5</b>。<br><b>技巧：先把所有正数加一起（8），所有负数加一起（−3−10=−13），再相减：8 − 13 = −5。</b>'}
+ ]},
+{id:'b2',name:'用字母表示数',sub:'小学：算出一个答案　→　初中：写出一条规律',
+ left:'摆 3 个正方形要几根火柴？<br>算出 <b>10</b> 根，题就结束了。',
+ right:'摆 <b>n</b> 个正方形要 <b>3n+1</b> 根。<br>一条式子管住所有情况。',
+ svg:'<svg width="320" height="74" viewBox="0 0 320 74"><g stroke="#4F6EF7" stroke-width="3.5" fill="none" stroke-linecap="round"><rect x="14" y="22" width="34" height="34"/><path d="M48 22h34v34H48M82 22h34v34H82"/></g><path d="M14 22v34" stroke="#E11D48" stroke-width="4"/><text x="8" y="16" font-size="11" fill="#E11D48">先放1根</text><text x="52" y="16" font-size="11" fill="#4F6EF7">每个再加3根</text><text x="150" y="34" font-size="15" font-weight="700" fill="#17224D">火柴数 = 3n + 1</text><text x="150" y="56" font-size="12" fill="#6B7A99">n = 正方形个数</text></svg>',
+ key:'<b>为什么要用字母？</b>因为字母能<b>把"规律"本身写下来</b>，而不只是某一次的答案。<br>书写规矩（初一必考）：<br>① 3×n 写作 <b>3n</b>，数字在前<br>② a×1 写作 <b>a</b>，1 不写<br>③ a÷3 写作 <b>a/3</b>，用分数线不用 ÷<br>④ 2 又 1/2 乘 a 要写成 <b>(5/2)a</b>，避免看成带分数',
+ qs:[
+  {id:'b2q1',cat:'bridge',tag:'列代数式',lv:1,q:'一本书 a 元，买 5 本要付多少元？（用含 a 的式子表示）',type:'input',ans:['5a','5×a','a×5'],
+   h1:'单价 × 数量 = 总价，这个关系不会因为写成字母而改变。',
+   h2:'a 元一本，5 本就是 5 个 a 加起来。',
+   sol:'<b>5a</b> 元。<br>注意书写：写 <b>5a</b> 不写 a5，数字永远在字母前面。'},
+  {id:'b2q2',cat:'bridge',tag:'规律→代数式',lv:2,q:'搭一排三角形（共边）：1 个用 3 根小棒，2 个用 5 根，3 个用 7 根。\n搭 n 个要多少根？（写成含 n 的式子，如 2n+1）',type:'input',ans:['2n+1','1+2n','2*n+1','2×n+1'],
+   h1:'第一个用 3 根，之后每多一个三角形只加几根？',
+   h2:'每多一个加 2 根。所以 = 3 + 2×(n−1)，化简一下。',
+   sol:'3 + 2(n−1) = <b>2n+1</b> 根。<br>另一种想法：先放 1 根打底，每个三角形再加 2 根 → 2n+1。<b>两种想法得到同一个式子，说明你真的理解了。</b>'},
+  {id:'b2q3',cat:'bridge',tag:'代入求值',lv:1,q:'当 x = 4 时，代数式 3x − 5 的值是多少？',type:'input',ans:'7',
+   h1:'把式子里所有的 x 换成 4，注意 3x 表示 3×x。',
+   h2:'3×4 − 5。',
+   sol:'3×4 − 5 = 12 − 5 = <b>7</b>。<br><b>代入求值三步：①先把字母换成括号 3( ) − 5 ②把数填进括号 ③再算。</b>加括号能防止负数代入时出错。'}
+ ]},
+{id:'b3',name:'从算术到方程',sub:'小学：绕着弯倒推　→　初中：让未知数直接上场',
+ left:'鸡兔同笼要靠"假设全是鸡"。<br>换个题型就得重新想招。',
+ right:'设兔 x 只：<br><b>4x + 2(10−x) = 28</b><br>一个套路，通吃所有题型。',
+ svg:'<svg width="320" height="80" viewBox="0 0 320 80"><rect x="12" y="18" width="120" height="44" rx="10" fill="#EDF1FF" stroke="#4F6EF7" stroke-width="1.8"/><text x="24" y="38" font-size="12" fill="#3550D8">算术法：倒着推</text><text x="24" y="55" font-size="12" fill="#6B7A99">（每题一个巧招）</text><path d="M144 40h30m0 0l-7-6m7 6l-7 6" stroke="#F97316" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="184" y="18" width="126" height="44" rx="10" fill="#FFF3E8" stroke="#F97316" stroke-width="1.8"/><text x="196" y="38" font-size="12" fill="#B45309">方程法：顺着列</text><text x="196" y="55" font-size="12" fill="#6B7A99">（一个招通吃）</text></svg>',
+ key:'<b>方程的精髓：把未知数当成已知的来用。</b><br>三步走：<br>① <b>设</b>：题目问什么就设什么为 x<br>② <b>找等量关系</b>（这是最关键的一步，把题目里那句"一共/相等/是几倍"翻译成等号）<br>③ <b>解</b>：等式两边同加同减同乘同除（除数不为 0）',
+ qs:[
+  {id:'b3q1',cat:'bridge',tag:'解方程',lv:1,q:'解方程：2x + 5 = 17，x = ?',type:'input',ans:'6',
+   h1:'目标是把 x 单独留在等号左边。先处理那个 +5。',
+   h2:'两边同时减 5：2x = 12。再两边同时除以 2。',
+   sol:'2x + 5 = 17 → 2x = 12 → x = <b>6</b>。<br><b>天平思想：等号就是天平，两边做<b>完全相同</b>的事，天平就一直平衡。</b>'},
+  {id:'b3q2',cat:'bridge',tag:'列方程',lv:2,q:'姐姐比妹妹大 4 岁，两人年龄和是 26 岁。\n妹妹几岁？（用方程做）',type:'input',ans:'11',
+   h1:'设妹妹 x 岁，那姐姐就是多少岁？',
+   h2:'姐姐 = x + 4。等量关系："年龄和是 26" → x + (x+4) = 26。',
+   sol:'x + (x+4) = 26 → 2x + 4 = 26 → 2x = 22 → x = <b>11</b>。<br>妹妹 11 岁，姐姐 15 岁 ✓<br><b>列方程的秘诀：先把"另一个未知量"用 x 表示出来，等式自然就出来了。</b>'},
+  {id:'b3q3',cat:'bridge',tag:'方程解应用题',lv:2,q:'一件衣服打八折后卖 120 元，原价是多少元？',type:'input',ans:'150',
+   h1:'八折 = 原价的 80%。设原价 x 元。',
+   h2:'0.8x = 120。',
+   sol:'0.8x = 120 → x = 120 ÷ 0.8 = <b>150</b> 元。<br><b>百分数应用题的关键：找准"谁是单位1"。这里打折是对<b>原价</b>打折，所以原价是单位 1，要设成 x。</b>'}
+ ]},
+{id:'b4',name:'比、比例与函数雏形',sub:'小学：一个比值　→　初中：两个量的联动关系',
+ left:'1 支笔 3 元，5 支多少钱？<br>算出 15 元。',
+ right:'总价 y 随支数 x 变化：<br><b>y = 3x</b>（正比例函数）<br>画出来是一条过原点的直线',
+ svg:'<svg width="300" height="130" viewBox="0 0 300 130"><path d="M40 110h200m0 0l-7-5m7 5l-7 5M40 110V15m0 0l-5 7m5-7l5 7" stroke="#17224D" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M40 110L200 26" stroke="#4F6EF7" stroke-width="2.6" stroke-linecap="round"/>'+
+ [[72,94],[104,78],[136,62],[168,46],[200,30]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="#F97316"/>').join('')+
+ '<text x="244" y="115" font-size="12" fill="#6B7A99">x 支数</text><text x="18" y="18" font-size="12" fill="#6B7A99">y 元</text><text x="150" y="52" font-size="14" font-weight="700" fill="#4F6EF7">y = 3x</text><text x="46" y="124" font-size="11" fill="#6B7A99">O</text></svg>',
+ key:'<b>正比例：两个量的<b>商</b>不变</b>（y/x = 3），图像是过原点的直线，一个涨另一个跟着涨。<br><b>反比例：两个量的<b>积</b>不变</b>（如速度×时间 = 路程固定），一个涨另一个就降。<br>判断口诀：<b>问自己"是商一定，还是积一定"。</b>',
+ qs:[
+  {id:'b4q1',cat:'bridge',tag:'判断比例关系',lv:2,q:'长方形的面积固定是 24 平方厘米，长和宽成什么比例？',type:'choice',opts:['正比例','反比例','不成比例'],ans:1,
+   h1:'长 × 宽 = 24 —— 这里不变的是"和""商"还是"积"？',
+   h2:'乘积固定 = 24。',
+   sol:'长×宽 = 24（<b>积一定</b>）→ 成<b>反比例</b>。长变大宽就变小。<br>对比：正方形周长和边长是<b>正比例</b>（周长÷边长 = 4，商一定）。<br><b>只要能背下"商一定→正比例，积一定→反比例"，这类题永远不会错。</b>'},
+  {id:'b4q2',cat:'bridge',tag:'比例应用',lv:2,q:'一辆车 2 小时行驶 120 千米，照这样计算，行驶 300 千米需要几小时？',type:'input',ans:'5',
+   h1:'速度不变，路程和时间成正比例（路程÷时间 = 定值）。',
+   h2:'120/2 = 300/x，或者先求速度 60 km/h。',
+   sol:'速度 = 120÷2 = 60 km/h，时间 = 300÷60 = <b>5</b> 小时。<br>比例式解法：120/2 = 300/x → 120x = 600 → x = 5。<br><b>初中会写成函数：s = 60t，你已经提前理解了。</b>'},
+  {id:'b4q3',cat:'bridge',tag:'按比分配',lv:2,q:'把 60 颗糖按 2 : 3 分给哥哥和妹妹，妹妹得几颗？',type:'input',ans:'36',
+   h1:'2:3 表示把总数平均分成 (2+3) = 5 份。',
+   h2:'每份 60÷5 = 12 颗，妹妹占 3 份。',
+   sol:'60 ÷ (2+3) × 3 = 12 × 3 = <b>36</b> 颗。<br><b>按比分配三步：①求份数总和 ②求每份 ③乘各自份数。</b>做完记得验算：24 + 36 = 60 ✓'}
+ ]},
+{id:'b5',name:'几何语言与三角形',sub:'小学：看图说话　→　初中：用符号写证明',
+ left:'"这两条线不会碰到"',
+ right:'<b>AB ∥ CD</b>（平行）<br><b>AB ⊥ CD</b>（垂直）<br><b>∠A = 60°</b>（角）',
+ svg:'<svg width="310" height="105" viewBox="0 0 310 105"><path d="M20 88L80 20 140 88z" fill="#EDF1FF" stroke="#3550D8" stroke-width="2"/><path d="M32 88a14 14 0 0114-9" fill="none" stroke="#F97316" stroke-width="1.8"/><path d="M74 33a13 13 0 0112 0" fill="none" stroke="#F97316" stroke-width="1.8"/><path d="M114 79a14 14 0 0114 9" fill="none" stroke="#F97316" stroke-width="1.8"/><text x="14" y="100" font-size="12" font-weight="700" fill="#17224D">A</text><text x="76" y="15" font-size="12" font-weight="700" fill="#17224D">B</text><text x="142" y="100" font-size="12" font-weight="700" fill="#17224D">C</text><text x="168" y="46" font-size="14" font-weight="700" fill="#F97316">∠A+∠B+∠C</text><text x="168" y="68" font-size="14" font-weight="700" fill="#16A34A">= 180°</text><text x="168" y="90" font-size="11" fill="#6B7A99">任何三角形都成立</text></svg>',
+ key:'<b>必背的几何常识（初一直接用）：</b><br>① 三角形<b>内角和 = 180°</b>，四边形 = 360°<br>② 三角形<b>任意两边之和 > 第三边</b>（三根小棒能不能搭成三角形，就看这条）<br>③ 三角形具有<b>稳定性</b>（所以自行车架、桥梁都是三角形）<br>④ 符号：∥ 平行、⊥ 垂直、∠ 角、△ 三角形',
+ qs:[
+  {id:'b5q1',cat:'bridge',tag:'内角和',lv:1,q:'一个三角形中，两个角分别是 65° 和 45°，第三个角是多少度？',type:'input',ans:'70',
+   h1:'三角形三个内角加起来永远是一个固定的数。',
+   h2:'180 − 65 − 45。',
+   sol:'180 − 65 − 45 = <b>70</b>°。<br><b>推论：n 边形内角和 = (n−2)×180°。</b>四边形 360°，五边形 540°。'},
+  {id:'b5q2',cat:'bridge',tag:'三边关系',lv:2,q:'三根小棒长度分别是 3 cm、4 cm、8 cm，能围成三角形吗？',type:'choice',opts:['能','不能'],ans:1,
+   h1:'检查最短的两边加起来，够不够长过第三边。',
+   h2:'3 + 4 = 7，而第三边是 8。',
+   sol:'3 + 4 = 7 < 8，<b>不能</b>围成。<br><b>判定捷径：只需检查<b>最短的两条边之和 > 最长边</b>，一次就够，不用三个都验。</b>'},
+  {id:'b5q3',cat:'bridge',tag:'角的分类',lv:1,q:'一个直角三角形中，一个锐角是 35°，另一个锐角是多少度？',type:'input',ans:'55',
+   h1:'直角三角形里已经有一个角是 90° 了。',
+   h2:'两个锐角加起来 = 180 − 90 = 90°。',
+   sol:'90 − 35 = <b>55</b>°。<br><b>直角三角形的两个锐角互余（和为 90°）</b>，初中会反复用到。'}
+ ]},
+{id:'b6',name:'平面直角坐标系',sub:'小学：数对 (3, 2) 找座位　→　初中：坐标系里定位一切',
+ left:'第 3 列第 2 行，记作 <b>(3, 2)</b>',
+ right:'点 P 的坐标 <b>(3, 2)</b><br>横坐标 3、纵坐标 2<br>还能有 (−3, 2)、(0, −4)……',
+ svg:'<svg width="240" height="200" viewBox="0 0 240 200"><g stroke="#E3E8F5" stroke-width="1">'+
+ [0,1,2,3,4,5,6,7,8].map(i=>'<path d="M'+(20+i*25)+' 20v160M20 '+(20+i*20)+'h200"/>').join('')+'</g>'+
+ '<path d="M20 100h200m0 0l-7-5m7 5l-7 5M120 180V20m0 0l-5 7m5-7l5 7" stroke="#17224D" stroke-width="1.9" fill="none" stroke-linecap="round"/>'+
+ '<circle cx="195" cy="60" r="5.5" fill="#4F6EF7"/><path d="M120 60h75M195 100V60" stroke="#4F6EF7" stroke-width="1.4" stroke-dasharray="4 3"/><text x="200" y="54" font-size="12" font-weight="700" fill="#4F6EF7">(3, 2)</text>'+
+ '<circle cx="45" cy="60" r="5.5" fill="#E11D48"/><text x="18" y="54" font-size="12" font-weight="700" fill="#E11D48">(−3, 2)</text>'+
+ '<text x="124" y="115" font-size="11" fill="#6B7A99">O</text><text x="222" y="94" font-size="12" fill="#6B7A99">x</text><text x="126" y="18" font-size="12" fill="#6B7A99">y</text></svg>',
+ key:'<b>坐标就是"给位置起名字"。</b><br>① 写法 <b>(横, 纵)</b>，先左右再上下，顺序不能反<br>② 原点 O = (0, 0)；x 轴向右为正，y 轴向上为正<br>③ 四个象限从右上角开始<b>逆时针</b>数：Ⅰ(+,+)　Ⅱ(−,+)　Ⅲ(−,−)　Ⅳ(+,−)',
+ qs:[
+  {id:'b6q1',cat:'bridge',tag:'读坐标',lv:1,q:'点 A 在原点右边 4 格、上面 3 格，它的坐标是？（写成 (4,3) 这样的形式）',type:'input',ans:['(4,3)','(4, 3)','4,3'],
+   h1:'先写左右方向（x），再写上下方向（y）。',
+   h2:'右 4 → x = 4；上 3 → y = 3。',
+   sol:'<b>(4, 3)</b>。<br><b>永远是"先横后纵"</b>，写反了就跑到完全不同的位置了 —— (4,3) 和 (3,4) 是两个点。'},
+  {id:'b6q2',cat:'bridge',tag:'象限',lv:2,q:'点 (−2, −5) 在第几象限？（填 1、2、3 或 4）',type:'input',ans:['3','三','Ⅲ'],
+   h1:'横坐标为负 = 在原点左边；纵坐标为负 = 在原点下边。左下角是第几象限？',
+   h2:'从右上角开始逆时针：右上Ⅰ、左上Ⅱ、左下Ⅲ、右下Ⅳ。',
+   sol:'左下角 → 第 <b>3</b> 象限。<br>速记：<b>(+,+)Ⅰ　(−,+)Ⅱ　(−,−)Ⅲ　(+,−)Ⅳ</b>，跟着逆时针转一圈就记住了。'},
+  {id:'b6q3',cat:'bridge',tag:'坐标与平移',lv:2,q:'点 (2, 3) 向右平移 4 格，新的坐标是？（写成 (a,b) 形式）',type:'input',ans:['(6,3)','(6, 3)','6,3'],
+   h1:'向右移动，只改变左右方向的那个数。',
+   h2:'x 从 2 变成 2+4，y 不变。',
+   sol:'<b>(6, 3)</b>。<br><b>坐标平移口诀：右加左减（改 x），上加下减（改 y）。</b>这条规则一直用到高中。'}
+ ]}
+];
+
+const ALLQ={};
+[...Q_RULE,...Q_GEO,...Q_LOGIC].forEach(q=>ALLQ[q.id]=q);
+BRIDGES.forEach(b=>b.qs.forEach(q=>ALLQ[q.id]=q));
+const CATQ={rule:Q_RULE,geo:Q_GEO,logic:Q_LOGIC,bridge:BRIDGES.flatMap(b=>b.qs)};
+const CATNAME={calc:'速算',rule:'找规律',geo:'图形空间',logic:'推理闯关',bridge:'初中先修'};
+
+/* ---------------- 数独关卡（4×4） ---------------- */
+const SUDOKU=[
+ {p:[1,0,0,4, 0,4,1,0, 0,1,4,0, 4,0,0,1], s:[1,2,3,4, 3,4,1,2, 2,1,4,3, 4,3,2,1]},
+ {p:[0,3,0,1, 1,0,3,0, 0,1,0,3, 3,0,1,0], s:[2,3,4,1, 1,4,3,2, 4,1,2,3, 3,2,1,4]},
+ {p:[2,0,4,0, 0,4,0,2, 4,0,2,0, 0,2,0,4], s:[2,1,4,3, 3,4,1,2, 4,3,2,1, 1,2,3,4]}
+];
+
+/* ==========================================================
+   状态
+   ========================================================== */
+const DEF=()=>({
+  v:1, kid:'小朋友', pin:'', points:120,
+  goals:{calc:12,rule:2,geo:2,logic:2,bridge:1},
+  daily:{}, tasks:[], wrong:[], rewards:[], redeems:[],
+  done:{}, log:[], streakDays:3, lastDay:'', backupTip:0, seeded:true
+});
+let S=DEF(), MODE='kid', PAGE='home', PARENT_OK=false;
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('保存失败：本地存储已满');}}
+function load(){
+  try{const r=localStorage.getItem(KEY); if(r){S=Object.assign(DEF(),JSON.parse(r)); return true;}}catch(e){}
+  seed(); save(); return false;
+}
+/* --- 预置示例数据（含 1 条逾期） --- */
+function seed(){
+  S=DEF();
+  const y=shift(today(),-1), y2=shift(today(),-2);
+  S.tasks=[
+    {id:'t1',title:'把昨天的找规律做完（2 题）',cat:'rule',date:y,pts:10,done:false},
+    {id:'t2',title:'今日速算冲刺 12 题',cat:'calc',date:today(),pts:10,done:false},
+    {id:'t3',title:'走一座初中先修桥',cat:'bridge',date:today(),pts:15,done:false}
+  ];
+  S.wrong=[
+    {qid:'g2',cat:'geo',tag:'正方体展开图',addAt:y2,due:y,round:0,fixed:false},
+    {qid:'l3',cat:'logic',tag:'抽屉原理',addAt:y,due:today(),round:0,fixed:false},
+    {qid:'r4',cat:'rule',tag:'差的规律',addAt:today(),due:shift(today(),1),round:1,fixed:false}
+  ];
+  S.rewards=[
+    {id:'w1',name:'周末看一场电影',cost:200},
+    {id:'w2',name:'多玩 30 分钟游戏',cost:80},
+    {id:'w3',name:'挑一本想看的书',cost:150}
+  ];
+  S.daily[y2]={calc:12,rule:2,geo:1,logic:2,bridge:0};
+  S.daily[y]={calc:12,rule:1,geo:2,logic:1,bridge:1};
+  S.daily[today()]={calc:4,rule:0,geo:1,logic:0,bridge:0};
+  S.log=[{at:y2,cat:'calc',ok:true},{at:y,cat:'geo',ok:true},{at:y,cat:'logic',ok:false}];
+  S.lastDay=y;
+}
+
+/* ---------------- 每日进度 ---------------- */
+function dayRec(d){ d=d||today(); if(!S.daily[d]) S.daily[d]={calc:0,rule:0,geo:0,logic:0,bridge:0}; return S.daily[d]; }
+function bump(cat,n){ const r=dayRec(); r[cat]=(r[cat]||0)+(n||1); checkStreak(); save(); }
+function checkStreak(){
+  const t=today();
+  if(S.lastDay===t) return;
+  if(S.lastDay===shift(t,-1)) S.streakDays++;
+  else if(S.lastDay!=='') S.streakDays=1;
+  S.lastDay=t;
+}
+function pctOf(cat){ const g=S.goals[cat]||1; return Math.min(100,Math.round(dayRec()[cat]/g*100)); }
+function todayPct(){ const ks=Object.keys(S.goals); return Math.round(ks.reduce((a,k)=>a+pctOf(k),0)/ks.length); }
+
+/* ---------------- 今天要处理 ---------------- */
+function todoList(){
+  const t=today(), out=[];
+  /* 1. 逾期/到期错题 */
+  S.wrong.filter(w=>!w.fixed && w.due<=t).forEach(w=>{
+    out.push({over:w.due<t, ic:'book', t1:'重做错题 · '+w.tag,
+      t2:(w.due<t? '原定 '+w.due+' 复习，已逾期 '+Math.round((new Date(t)-new Date(w.due))/864e5)+' 天' : '今天该复习了（第 '+(w.round+1)+' 轮）'),
+      btn:'去重做', act:()=>startQuiz('wrong',[w.qid],'错题重做')});
+  });
+  /* 2. 家长任务（昨天没做完自动顺延显示） */
+  S.tasks.filter(x=>!x.done && x.date<=t).forEach(x=>{
+    out.push({over:x.date<t, ic:'star', t1:x.title,
+      t2:(x.date<t? '家长布置于 '+x.date+'，还没完成' : '家长今天布置的 · +'+x.pts+' 分'),
+      btn:'去完成', act:()=>{ if(x.cat==='calc') openCalc(); else if(x.cat==='bridge') go('bridge'); else startQuiz(x.cat,null,CATNAME[x.cat]); }});
+  });
+  /* 3. 今日目标未达成 */
+  [['calc','每日速算'],['rule','找规律'],['geo','图形空间'],['logic','推理闯关'],['bridge','初中先修桥']].forEach(([c,n])=>{
+    const g=S.goals[c]||0, d=dayRec()[c]||0;
+    if(d<g) out.push({over:false, ic:c==='calc'?'bolt':c==='geo'?'cube':c==='logic'?'bulb':c==='bridge'?'bridge':'chart',
+      t1:n+'　'+d+' / '+g, t2:'今天还差 '+(g-d)+' 个', btn:'开始',
+      act:()=>{ if(c==='calc') openCalc(); else if(c==='bridge') go('bridge'); else startQuiz(c,null,n); }});
+  });
+  return out;
+}
+
+/* ---------------- 错题本 ---------------- */
+const GAPS=[1,3,7];
+function addWrong(q){
+  let w=S.wrong.find(x=>x.qid===q.id);
+  if(w){ w.round=0; w.due=shift(today(),1); w.fixed=false; }
+  else S.wrong.push({qid:q.id,cat:q.cat,tag:q.tag,addAt:today(),due:shift(today(),1),round:0,fixed:false});
+  save();
+}
+function fixWrong(qid){
+  const w=S.wrong.find(x=>x.qid===qid); if(!w) return;
+  w.round++;
+  if(w.round>=GAPS.length){ w.fixed=true; w.due=''; toast('这道题毕业啦！+15 分'); S.points+=15; }
+  else { w.due=shift(today(),GAPS[w.round]); }
+  save();
+}
+/* 举一反三：同 tag 优先，其次同 cat 同难度 */
+function variants(q,n){
+  const pool=(CATQ[q.cat]||[]).filter(x=>x.id!==q.id);
+  const same=pool.filter(x=>x.tag===q.tag);
+  const near=pool.filter(x=>x.tag!==q.tag&&Math.abs(x.lv-q.lv)<=1);
+  return shuffle(same).concat(shuffle(near)).slice(0,n||2);
+}
+
+/* ==========================================================
+   渲染 · 框架
+   ========================================================== */
+function setMode(m){
+  MODE=m; PAGE='home';
+  $('#tabKid').className=m==='kid'?'on':''; $('#tabPar').className=m==='par'?'on':'';
+  render();
+}
+function go(p){ PAGE=p; window.scrollTo(0,0); render(); }
+function render(){ renderHud(); (MODE==='kid'?renderKid:renderParent)(); renderBottom(); }
+
+function renderHud(){
+  if(MODE==='par'){ $('#hud').innerHTML=
+    '<div class="hitem">'+icl('gear',17,'#fff')+' 家长中心</div>'+
+    '<div class="hitem">'+ic('star',16,'#FFD75E')+' 孩子积分 <b>'+S.points+'</b></div>'+
+    '<div class="hitem">'+icl('book',17,'#fff')+' 待复习 <b>'+S.wrong.filter(w=>!w.fixed).length+'</b></div>'; return; }
+  $('#hud').innerHTML=
+    '<div class="hitem">'+ic('fire',16,'#FFB35E')+' 连续 <b>'+S.streakDays+'</b> 天</div>'+
+    '<div class="hitem">'+ic('star',16,'#FFD75E')+' 积分 <b>'+S.points+'</b></div>'+
+    '<div class="hitem">'+icl('chart',17,'#fff')+' 今日 <b>'+todayPct()+'%</b></div>';
+}
+function renderBottom(){
+  const K=[['home','home','首页'],['bridge','bridge','先修桥'],['wrong','book','错题本'],['me','chart','我的']];
+  const P=[['home','home','概览'],['ptask','star','布置'],['preport','chart','报告'],['pshop','gift','奖励']];
+  const L=MODE==='kid'?K:P;
+  $('#bottom').innerHTML=L.map(([p,i,n])=>'<button class="'+(PAGE===p?'on':'')+'" onclick="go(\''+p+'\')">'+icl(i,21)+'<span>'+n+'</span></button>').join('');
+}
+
+/* ==========================================================
+   孩子模式
+   ========================================================== */
+function renderKid(){
+  if(PAGE==='bridge') return pageBridge();
+  if(PAGE==='wrong')  return pageWrong();
+  if(PAGE==='me')     return pageMe();
+  pageHome();
+}
+
+function pageHome(){
+  const todos=todoList();
+  let h='';
+  /* 备份提醒 */
+  const total=S.log.length+S.wrong.length;
+  if(total>=30 && S.backupTip<Math.floor(total/30))
+    h+='<div class="banner">'+icl('down',18)+'数据已积累 '+total+' 条，建议导出一次备份。<button class="btn sm ghost" style="margin-left:auto" onclick="exportJSON()">立即导出</button></div>';
+
+  /* 今天要处理 */
+  h+='<div class="card today"><h3>'+icl('clock',19,'#F97316')+'今天要处理　<span class="muted" style="font-weight:600">'+today()+'</span></h3>';
+  if(!todos.length) h+='<div class="allclear">'+icl('chk',26,'#16A34A')+'<div>今天的任务全部完成，太棒了！</div></div>';
+  else{
+    h+='<div class="tlist">';
+    todos.slice(0,6).forEach((t,i)=>{
+      h+='<div class="titem'+(t.over?' over':'')+'"><div class="ic">'+icl(t.ic,19,t.over?'#E11D48':'#4F6EF7')+'</div>'+
+        '<div class="tx"><div class="t1">'+esc(t.t1)+(t.over?'<span class="tag-over">逾期</span>':'')+'</div><div class="t2">'+esc(t.t2)+'</div></div>'+
+        '<button class="btn sm '+(t.over?'bad':'ghost')+'" onclick="TODO['+i+']()">'+t.btn+'</button></div>';
+    });
+    h+='</div>';
+    if(todos.length>6) h+='<div class="muted" style="margin-top:8px">还有 '+(todos.length-6)+' 项…… 先把上面的做掉</div>';
+  }
+  h+='</div>';
+  window.TODO=todos.map(t=>t.act);
+
+  /* 模块入口 */
+  const M=[
+    ['calc','bolt','#4F6EF7','#EDF1FF','每日速算 + 秘诀','算得快 = 数感好。每次先送你一张速算秘诀卡',()=>openCalc()],
+    ['rule','chart','#8B5CF6','#F3EDFF','找规律 · 归纳','从几个例子里看出花纹，这是数学最迷人的能力'],
+    ['geo','cube','#F97316','#FFF1E6','图形空间站','数方块、展开图、三视图 —— 在脑子里转动图形'],
+    ['logic','bulb','#16A34A','#E8F8EE','推理闯关','真假话、抽屉原理、必胜策略，像侦探一样破案']
+  ];
+  h+='<div class="mods">';
+  M.forEach(m=>{
+    const p=pctOf(m[0]);
+    h+='<button class="mod" onclick="'+(m[0]==='calc'?'openCalc()':'startQuiz(\''+m[0]+'\',null,\''+m[4].replace(/ .*/,'')+'\')')+'">'+
+      '<div class="mi" style="background:'+m[3]+'">'+icl(m[1],23,m[2])+'</div>'+
+      '<h4>'+m[4]+'</h4><p>'+m[5]+'</p>'+
+      '<div class="bar"><i style="width:'+p+'%;background:'+m[2]+'"></i></div>'+
+      '<div class="pct">今日 '+dayRec()[m[0]]+' / '+S.goals[m[0]]+'　'+p+'%</div></button>';
+  });
+  h+='</div>';
+
+  /* 先修桥入口 */
+  const bd=BRIDGES.filter(b=>b.qs.every(q=>S.done[q.id])).length;
+  h+='<div class="card" style="background:linear-gradient(135deg,#EEF2FF,#F5EEFF);border:2px solid #D9E0FF">'+
+    '<h3>'+icl('bridge',20,'#4F6EF7')+'初中先修桥　<span class="pill">'+bd+' / '+BRIDGES.length+' 座已通过</span></h3>'+
+    '<p class="muted" style="margin:6px 0 0">六座桥把小学的做法和初中的做法摆在一起看：负数、字母表示数、方程、比例函数、几何语言、坐标系。<b style="color:var(--pri)">看懂对照图，初一开学就不慌。</b></p>'+
+    '<div class="btnrow" style="margin-top:12px"><button class="btn" onclick="go(\'bridge\')">去过桥'+icl('arrow',18,'#fff')+'</button></div></div>';
+
+  /* 数独 */
+  h+='<div class="card"><h3>'+icl('bulb',19,'#16A34A')+'每日一独（4×4 数独）</h3>'+
+    '<p class="muted" style="margin:4px 0 10px">每行、每列、每个 2×2 宫里，1~4 各出现一次。练的是纯逻辑，不需要任何计算。</p>'+
+    '<div class="btnrow"><button class="btn ok" onclick="openSudoku()">开始今天的数独</button></div></div>';
+
+  /* 数据安全 */
+  h+=dataCard();
+  $('#main').innerHTML=h;
+}
+
+function dataCard(){
+  return '<div class="card"><h3>'+icl('down',19,'#6B7A99')+'数据备份（重要）</h3>'+
+    '<p class="muted" style="margin:4px 0 10px">所有记录只存在这台设备的浏览器里。<b>换设备、清缓存前一定要先导出</b>，否则会丢。</p>'+
+    '<div class="btnrow">'+
+    '<button class="btn line" onclick="exportJSON()">'+icl('down',18)+'导出 JSON 备份</button>'+
+    '<button class="btn line" onclick="$(\'#fileIn\').click()">'+icl('up',18)+'导入恢复</button>'+
+    '<button class="btn line" style="color:var(--bad)" onclick="clearAll()">清空全部数据</button>'+
+    '</div><input type="file" id="fileIn" accept=".json,application/json" class="hide" onchange="importJSON(this)"></div>';
+}
+
+/* ---------------- 通用答题引擎 ---------------- */
+let QZ=null;
+function startQuiz(cat,ids,title){
+  let list;
+  if(ids) list=ids.map(i=>ALLQ[i]).filter(Boolean);
+  else{
+    const pool=CATQ[cat]||[];
+    const undone=pool.filter(q=>!S.done[q.id]);
+    list=shuffle(undone.length>=3?undone:pool).slice(0,Math.min(4,pool.length))
+         .sort((a,b)=>a.lv-b.lv);
+  }
+  if(!list.length){ toast('题目加载失败'); return; }
+  QZ={cat:cat,title:title||CATNAME[cat],list:list,i:0,hint:0,picked:null,checked:false,res:[],isWrongMode:cat==='wrong'};
+  PAGE='quiz'; window.scrollTo(0,0); renderQuiz();
+}
+function renderQuiz(){
+  const q=QZ.list[QZ.i];
+  let h='<div class="qhead"><button class="back" onclick="quitQuiz()">'+icl('back',20)+'</button>'+
+    '<div style="flex:1"><div style="font-weight:800;font-size:16px">'+esc(QZ.title)+'</div>'+
+    '<div class="dots" style="margin-top:5px">'+QZ.list.map((_,i)=>'<i class="'+(QZ.res[i]===true?'y':QZ.res[i]===false?'n':i===QZ.i?'cur':'')+'"></i>').join('')+'</div></div>'+
+    '<div class="muted" style="font-weight:700">'+(QZ.i+1)+'/'+QZ.list.length+'</div></div>';
+
+  h+='<div class="card"><div class="qmeta"><span class="pill">'+esc(q.tag)+'</span><span class="pill lv'+q.lv+'">'+['','基础','进阶','挑战'][q.lv]+'</span>'+
+    (S.wrong.find(w=>w.qid===q.id&&!w.fixed)?'<span class="pill lv3">错题重做</span>':'')+'</div>';
+  h+='<div class="qtext">'+q.q.replace(/\n/g,'<br>')+'</div>';
+  if(q.svg) h+='<div class="qsvg">'+q.svg+'</div>';
+
+  if(q.type==='choice'){
+    h+='<div class="opts">'+q.opts.map((o,i)=>{
+      let cls='opt';
+      if(QZ.checked){ if(i===q.ans) cls+=' right'; else if(i===QZ.picked) cls+=' wrong'; }
+      else if(QZ.picked===i) cls+=' pick';
+      return '<button class="'+cls+'" onclick="pickOpt('+i+')"><span class="k">'+'ABCD'[i]+'</span><span>'+o+'</span></button>';
+    }).join('')+'</div>';
+  }else{
+    h+='<div class="ansbox"><input id="ansIn" type="text" inputmode="text" autocomplete="off" placeholder="在这里写答案" '+
+      (QZ.checked?'disabled':'')+' value="'+(QZ.picked!=null?esc(QZ.picked):'')+'" onkeydown="if(event.key===\'Enter\')checkAns()"></div>';
+  }
+
+  /* 提示阶梯 */
+  if(!QZ.checked){
+    h+='<div class="btnrow" style="margin-top:14px">';
+    if(QZ.hint<2) h+='<button class="btn line" onclick="useHint()">'+icl('bulb',18,'#F5A524')+(QZ.hint===0?'卡住了？给我一点提示':'再给一点提示')+'</button>';
+    h+='<button class="btn" style="flex:1" onclick="checkAns()">确认答案</button></div>';
+  }
+  if(QZ.hint>=1) h+='<div class="hintbox h1b"><span class="lbl">提示 ①　想想方向</span>'+q.h1+'</div>';
+  if(QZ.hint>=2) h+='<div class="hintbox h2b"><span class="lbl">提示 ②　关键一步</span>'+q.h2+'</div>';
+
+  if(QZ.checked){
+    const ok=QZ.res[QZ.i];
+    h+='<div class="res '+(ok?'y':'n')+'">'+icl(ok?'chk':'x',20)+(ok?'答对了！'+(QZ.hint?'（用了提示，下次试试自己想）':'一次就中，漂亮！'):'再想想 —— 看下面的图解，弄懂比做对更值钱')+'</div>';
+    h+='<div class="hintbox solb"><span class="lbl">完整讲解</span>'+q.sol+'</div>';
+    h+='<div class="btnrow" style="margin-top:14px">';
+    if(!ok) h+='<button class="btn warn" onclick="doVariant()">'+icl('arrow',18,'#fff')+'举一反三（同类题再来 1 道）</button>';
+    h+='<button class="btn '+(ok?'':'line')+'" style="flex:1" onclick="nextQ()">'+(QZ.i<QZ.list.length-1?'下一题':'完成本组')+'</button></div>';
+  }
+  h+='</div>';
+  $('#main').innerHTML=h;
+  const inp=$('#ansIn'); if(inp&&!QZ.checked) setTimeout(()=>inp.focus(),80);
+}
+function pickOpt(i){ if(QZ.checked) return; QZ.picked=i; renderQuiz(); }
+function useHint(){ QZ.hint=Math.min(2,QZ.hint+1); renderQuiz(); }
+function norm(s){ return String(s).trim().toLowerCase().replace(/\s+/g,'').replace(/[，。；]/g,'').replace(/−/g,'-').replace(/[（）]/g,m=>m==='（'?'(':')'); }
+function checkAns(){
+  const q=QZ.list[QZ.i]; let ok=false;
+  if(q.type==='choice'){ if(QZ.picked==null){ toast('先选一个答案'); return; } ok=QZ.picked===q.ans; }
+  else{
+    const v=($('#ansIn')||{}).value||''; if(!norm(v)){ toast('先写下你的答案'); return; }
+    QZ.picked=v;
+    const list=Array.isArray(q.ans)?q.ans:[q.ans];
+    ok=list.some(a=>norm(a)===norm(v));
+  }
+  QZ.checked=true; QZ.res[QZ.i]=ok;
+  S.log.push({at:today(),cat:q.cat,tag:q.tag,ok:ok});
+  if(ok){
+    S.done[q.id]=true;
+    const add=QZ.hint===0?10:QZ.hint===1?7:5;
+    S.points+=add; bump(q.cat,1);
+    if(S.wrong.find(w=>w.qid===q.id&&!w.fixed)) fixWrong(q.id);
+  }else addWrong(q);
+  save(); renderQuiz();
+}
+function nextQ(){
+  if(QZ.i<QZ.list.length-1){ QZ.i++; QZ.hint=0; QZ.picked=null; QZ.checked=false; renderQuiz(); }
+  else finishQuiz();
+}
+function doVariant(){
+  const v=variants(QZ.list[QZ.i],1);
+  if(!v.length){ toast('题库里暂时没有同类题'); return; }
+  QZ.list.splice(QZ.i+1,0,v[0]);
+  toast('已插入 1 道同类变式题');
+  nextQ();
+}
+function finishQuiz(){
+  const r=QZ.res.filter(x=>x===true).length, n=QZ.list.length;
+  const acc=Math.round(r/n*100);
+  let h='<div class="card" style="text-align:center;padding:28px 18px">'+
+    '<div style="width:74px;height:74px;border-radius:50%;background:'+(acc>=80?'var(--ok-l)':acc>=50?'var(--warn-l)':'var(--bad-l)')+';display:flex;align-items:center;justify-content:center;margin:0 auto 12px">'+
+    icl(acc>=80?'chk':'bulb',34,acc>=80?'#16A34A':acc>=50?'#F97316':'#E11D48')+'</div>'+
+    '<h2>'+(acc>=80?'这组很稳！':acc>=50?'有进步空间':'难题才值得学')+'</h2>'+
+    '<p class="muted">答对 '+r+' / '+n+'　正确率 '+acc+'%</p>'+
+    '<div class="grid3" style="margin-top:14px"><div class="stat"><b>'+r+'</b><span>答对</span></div>'+
+    '<div class="stat"><b style="color:var(--bad)">'+(n-r)+'</b><span>进错题本</span></div>'+
+    '<div class="stat"><b style="color:var(--gold)">'+S.points+'</b><span>总积分</span></div></div>';
+  if(n-r>0) h+='<div class="banner" style="text-align:left;margin-top:14px">'+icl('clock',18)+'错的题已自动进错题本，<b>明天</b>会提醒你重做一次；连续做对 3 轮（1天/3天/7天）就算真正掌握。</div>';
+  h+='<div class="btnrow" style="margin-top:16px;justify-content:center">'+
+    (QZ.isWrongMode?'<button class="btn ghost" onclick="go(\'wrong\')">回错题本</button>'
+      :'<button class="btn ghost" onclick="startQuiz(\''+QZ.cat+'\',null,\''+esc(QZ.title)+'\')">再来一组</button>')+
+    '<button class="btn" onclick="go(\'home\')">回首页</button></div></div>';
+  QZ=null; PAGE='result'; $('#main').innerHTML=h; renderHud(); renderBottom(); window.scrollTo(0,0);
+}
+function quitQuiz(){ QZ=null; go('home'); }
+
+/* ---------------- 速算模块 ---------------- */
+let CALC=null;
+function genCalc(){
+  const t=rnd(1,7);
+  if(t===1){ const a=pick([98,99,97,996,995]),b=rnd(24,79); return {q:a+' + '+b,a:a+b,tip:'凑整：'+a+' = '+(a<100?100:1000)+' − '+((a<100?100:1000)-a)}; }
+  if(t===2){ const a=rnd(12,89); return {q:a+' × 11',a:a*11,tip:'两头拉开中间放和：'+Math.floor(a/10)+'_('+Math.floor(a/10)+'+'+a%10+')_'+a%10}; }
+  if(t===3){ const a=rnd(1,9); return {q:(a*10+5)+' × '+(a*10+5),a:(a*10+5)*(a*10+5),tip:'尾5平方：'+a+'×'+(a+1)+'='+a*(a+1)+'，后接 25'}; }
+  if(t===4){ const a=rnd(4,40)*4; return {q:a+' × 25',a:a*25,tip:'×25 = ×100÷4 → '+a+'00 ÷ 4'}; }
+  if(t===5){ const a=pick([99,101,98,102]),b=rnd(12,48); return {q:a+' × '+b,a:a*b,tip:'分配律：'+a+' = 100'+(a>100?'+':'−')+Math.abs(a-100)}; }
+  if(t===6){ const a=rnd(2,9),b=rnd(2,9),c=rnd(2,9); return {q:a+' × '+b+' + '+a+' × '+c,a:a*(b+c),tip:'提取公因数：'+a+' × ('+b+'+'+c+')'}; }
+  const a=rnd(3,12),b=rnd(11,25); return {q:a+' × '+b+' − '+a+' × '+(b-10),a:a*10,tip:'提取 '+a+'：'+a+' × ('+b+'−'+(b-10)+') = '+a+' × 10'};
+}
+function openCalc(){
+  const tip=TIPS[(S.log.length+new Date().getDate())%TIPS.length];
+  CALC={n:0,right:0,total:S.goals.calc,cur:genCalc(),val:'',showTip:false,t0:Date.now(),tipCard:tip};
+  PAGE='calc'; window.scrollTo(0,0); renderCalc();
+}
+function renderCalc(){
+  if(CALC.n>=CALC.total) return finishCalc();
+  const c=CALC;
+  let h='<div class="qhead"><button class="back" onclick="go(\'home\')">'+icl('back',20)+'</button>'+
+    '<div style="flex:1"><div style="font-weight:800;font-size:16px">每日速算</div>'+
+    '<div class="muted" style="font-size:12.5px">答对 '+c.right+' / 已做 '+c.n+'　目标 '+c.total+' 题</div></div>'+
+    '<div class="muted" style="font-weight:700">'+(c.n+1)+'/'+c.total+'</div></div>';
+
+  h+='<div class="tipcard"><div class="tt">'+icl('bulb',18,'#B45309')+'今日速算秘诀 · '+c.tipCard.t+'</div><div style="font-size:14.5px;line-height:1.7">'+c.tipCard.d+'</div></div>';
+
+  h+='<div class="card"><div class="timerbar"><i style="width:'+Math.round(c.n/c.total*100)+'%"></i></div>'+
+    '<div class="calcq">'+c.cur.q+' = ?</div>'+
+    '<div class="ansbox"><input id="cIn" type="number" inputmode="numeric" placeholder="?" value="'+esc(c.val)+'" oninput="CALC.val=this.value" onkeydown="if(event.key===\'Enter\')calcCheck()"></div>'+
+    '<div class="btnrow" style="margin-top:12px">'+
+    '<button class="btn line" onclick="CALC.showTip=true;renderCalc()">'+icl('bulb',18,'#F5A524')+'给点提示</button>'+
+    '<button class="btn" style="flex:1" onclick="calcCheck()">确认</button></div>';
+  if(c.showTip) h+='<div class="hintbox h2b"><span class="lbl">这题的巧算路子</span>'+c.cur.tip+'</div>';
+  if(c.last!=null) h+='<div class="res '+(c.last?'y':'n')+'">'+icl(c.last?'chk':'x',19)+(c.last?'对！':'上一题正确答案是 '+c.lastAns+'　（'+c.lastTip+'）')+'</div>';
+  h+='</div>';
+  $('#main').innerHTML=h;
+  const i=$('#cIn'); if(i) setTimeout(()=>i.focus(),60);
+}
+function calcCheck(){
+  const v=($('#cIn')||{}).value; if(v===''||v==null){ toast('先写答案'); return; }
+  const ok=Number(v)===CALC.cur.a;
+  CALC.n++; if(ok){ CALC.right++; S.points+=CALC.showTip?2:3; }
+  CALC.last=ok; CALC.lastAns=CALC.cur.a; CALC.lastTip=CALC.cur.tip;
+  S.log.push({at:today(),cat:'calc',tag:'速算',ok:ok});
+  bump('calc',1);
+  CALC.cur=genCalc(); CALC.val=''; CALC.showTip=false;
+  save(); renderCalc();
+}
+function finishCalc(){
+  const acc=Math.round(CALC.right/Math.max(1,CALC.n)*100);
+  const secs=Math.round((Date.now()-CALC.t0)/1000);
+  $('#main').innerHTML='<div class="card" style="text-align:center;padding:28px 18px">'+
+    '<div style="width:74px;height:74px;border-radius:50%;background:var(--ok-l);display:flex;align-items:center;justify-content:center;margin:0 auto 12px">'+icl('bolt',34,'#16A34A')+'</div>'+
+    '<h2>今日速算完成！</h2><p class="muted">正确率 '+acc+'%　用时 '+Math.floor(secs/60)+' 分 '+secs%60+' 秒</p>'+
+    '<div class="grid3" style="margin-top:14px"><div class="stat"><b>'+CALC.right+'</b><span>答对</span></div>'+
+    '<div class="stat"><b>'+CALC.n+'</b><span>总题数</span></div>'+
+    '<div class="stat"><b style="color:var(--gold)">'+S.points+'</b><span>总积分</span></div></div>'+
+    (acc<70?'<div class="banner" style="text-align:left;margin-top:14px">'+icl('bulb',18)+'正确率不到 70%：<b>不是算得慢，是没用上巧算</b>。明天先把秘诀卡读一遍再开始。</div>':'')+
+    '<div class="btnrow" style="margin-top:16px;justify-content:center"><button class="btn ghost" onclick="openCalc()">再来一组</button><button class="btn" onclick="go(\'home\')">回首页</button></div></div>';
+  CALC=null; PAGE='result'; renderHud(); renderBottom();
+}
+
+/* ---------------- 数独 ---------------- */
+let SUD=null;
+function openSudoku(){
+  const k=SUDOKU[new Date().getDate()%SUDOKU.length];
+  SUD={p:k.p.slice(),s:k.s,g:k.p.slice(),sel:-1};
+  PAGE='sudoku'; window.scrollTo(0,0); renderSud();
+}
+function renderSud(){
+  const d=SUD;
+  let h='<div class="qhead"><button class="back" onclick="go(\'home\')">'+icl('back',20)+'</button>'+
+    '<div style="flex:1;font-weight:800;font-size:16px">每日一独 · 4×4</div></div>';
+  h+='<div class="card"><p class="muted" style="margin:0 0 12px">每<b>行</b>、每<b>列</b>、每个 <b>2×2 宫</b>里，1~4 各出现一次。<br>先找"某一行/列已经有 3 个数"的地方下手 —— 这是数独唯一需要的技巧。</p>';
+  h+='<div class="sud">';
+  for(let i=0;i<16;i++){
+    const fixed=d.p[i]!==0, v=d.g[i];
+    let cls=fixed?'fixed':(d.sel===i?'sel':'');
+    if(!fixed&&v&&conflict(i,v)) cls='err';
+    h+='<button class="'+cls+'" onclick="'+(fixed?'':'sudSel('+i+')')+'">'+(v||'')+'</button>';
+  }
+  h+='</div><div class="sudpad">'+[1,2,3,4].map(n=>'<button onclick="sudPut('+n+')">'+n+'</button>').join('')+
+    '<button onclick="sudPut(0)" style="font-size:15px">清除</button></div>';
+  const full=d.g.every((v,i)=>v!==0);
+  const win=full&&d.g.every((v,i)=>v===d.s[i]);
+  if(full) h+='<div class="res '+(win?'y':'n')+'" style="margin-top:14px">'+icl(win?'chk':'x',19)+(win?'完美！这就是纯逻辑推理的胜利　+20 分':'填满了但有冲突，看看标红的格子')+'</div>';
+  if(win&&!d.claimed){ d.claimed=true; S.points+=20; bump('logic',1); save(); renderHud(); }
+  h+='<div class="btnrow" style="margin-top:14px"><button class="btn line" onclick="SUD.g=SUD.p.slice();SUD.claimed=false;renderSud()">重来</button>'+
+    '<button class="btn line" onclick="sudHint()">给一格提示</button></div></div>';
+  $('#main').innerHTML=h;
+}
+function conflict(i,v){
+  const r=Math.floor(i/4), c=i%4, br=Math.floor(r/2)*2, bc=Math.floor(c/2)*2;
+  for(let k=0;k<4;k++){
+    if(k!==c && SUD.g[r*4+k]===v) return true;
+    if(k!==r && SUD.g[k*4+c]===v) return true;
+  }
+  for(let a=0;a<2;a++)for(let b=0;b<2;b++){const j=(br+a)*4+bc+b; if(j!==i&&SUD.g[j]===v) return true;}
+  return false;
+}
+function sudSel(i){ SUD.sel=i; renderSud(); }
+function sudPut(n){ if(SUD.sel<0){toast('先点一个空格');return;} SUD.g[SUD.sel]=n; renderSud(); }
+function sudHint(){
+  for(let i=0;i<16;i++) if(SUD.g[i]!==SUD.s[i]){ SUD.g[i]=SUD.s[i]; SUD.sel=i; toast('已填出一格，看看它为什么只能是这个数'); renderSud(); return; }
+  toast('已经全对啦');
+}
+
+/* ---------------- 先修桥页面 ---------------- */
+function pageBridge(){
+  let h='<div class="card"><h3>'+icl('bridge',20,'#4F6EF7')+'初中先修桥</h3>'+
+    '<p class="muted" style="margin:6px 0 0">每座桥左边是<b>小学的想法</b>，右边是<b>初中的想法</b>。先看懂对照图和那张"关键卡"，再做 3 道入门题。<br><b style="color:var(--pri)">目标不是提前学完初一，而是让开学第一课听起来像"我见过"。</b></p></div>';
+  BRIDGES.forEach((b,i)=>{
+    const dn=b.qs.filter(q=>S.done[q.id]).length, all=dn===b.qs.length;
+    h+='<div class="bridge'+(all?' done':'')+'"><h4><span class="b-no">'+(i+1)+'</span>'+b.name+
+      (all?'<span class="pill" style="background:var(--ok-l);color:var(--ok);margin-left:auto">已通过</span>':'<span class="pill" style="margin-left:auto">'+dn+'/'+b.qs.length+'</span>')+'</h4>'+
+      '<div class="muted" style="margin-top:5px;font-size:13px">'+b.sub+'</div>'+
+      '<div class="vs"><div class="side l"><div class="st">小学的做法</div>'+b.left+'</div>'+
+      '<div class="arw">'+icl('arrow',22,'#F97316')+'</div>'+
+      '<div class="side r"><div class="st">初中的做法</div>'+b.right+'</div></div>'+
+      '<div class="qsvg" style="margin:0 0 10px">'+b.svg+'</div>'+
+      '<div class="hintbox h1b" style="margin:0 0 12px">'+b.key+'</div>'+
+      '<button class="btn block" onclick="startQuiz(\'bridge\','+JSON.stringify(b.qs.map(q=>q.id)).replace(/"/g,"'")+',\''+b.name+'\')">'+
+      (all?'再练一遍':'做这座桥的 3 道题')+'</button></div>';
+  });
+  $('#main').innerHTML=h;
+}
+
+/* ---------------- 错题本 ---------------- */
+function pageWrong(){
+  const act=S.wrong.filter(w=>!w.fixed), fx=S.wrong.filter(w=>w.fixed);
+  const due=act.filter(w=>w.due<=today());
+  let h='<div class="card"><h3>'+icl('book',20,'#4F6EF7')+'错题本 · 间隔重复</h3>'+
+    '<p class="muted" style="margin:6px 0 10px">做错的题会在 <b>1 天 / 3 天 / 7 天</b> 后各出现一次。连过三轮才算真掌握 —— 这是记忆科学里最省时间的复习节奏。</p>'+
+    '<div class="grid3"><div class="stat"><b style="color:var(--bad)">'+due.length+'</b><span>今天该复习</span></div>'+
+    '<div class="stat"><b>'+act.length+'</b><span>在册错题</span></div>'+
+    '<div class="stat"><b style="color:var(--ok)">'+fx.length+'</b><span>已毕业</span></div></div>';
+  if(due.length) h+='<button class="btn block" style="margin-top:12px" onclick="startQuiz(\'wrong\','+JSON.stringify(due.map(w=>w.qid)).replace(/"/g,"'")+',\'错题重做\')">一键重做今天的 '+due.length+' 道</button>';
+  h+='</div>';
+
+  h+='<div class="card"><h3>待复习</h3>';
+  if(!act.length) h+='<div class="allclear">'+icl('chk',24,'#16A34A')+'<div>错题本是空的，继续保持</div></div>';
+  act.sort((a,b)=>a.due.localeCompare(b.due)).forEach(w=>{
+    const q=ALLQ[w.qid]; if(!q) return;
+    const over=w.due<today();
+    h+='<div class="wrow'+(w.due<=today()?' due':'')+'"><div class="wt"><div class="a">'+esc(q.q.split('\n')[0].slice(0,26))+'…</div>'+
+      '<div class="b">'+CATNAME[w.cat]+' · '+w.tag+'　'+(over?'<span style="color:var(--bad);font-weight:700">已逾期（'+w.due+'）</span>':'下次复习 '+w.due)+'</div></div>'+
+      '<div class="stage">'+[0,1,2].map(i=>'<i class="'+(i<w.round?'on':'')+'"></i>').join('')+'</div>'+
+      '<button class="btn sm ghost" onclick="startQuiz(\'wrong\',[\''+w.qid+'\'],\'错题重做\')">重做</button></div>';
+  });
+  h+='</div>';
+
+  if(fx.length){
+    h+='<div class="card"><h3>'+icl('chk',19,'#16A34A')+'已毕业（'+fx.length+'）</h3>';
+    fx.forEach(w=>{const q=ALLQ[w.qid]; if(q) h+='<div class="wrow" style="background:var(--ok-l);border-color:#BEE9CD"><div class="wt"><div class="a">'+esc(q.q.split('\n')[0].slice(0,26))+'…</div><div class="b">'+CATNAME[w.cat]+' · '+w.tag+'</div></div>'+icl('chk',20,'#16A34A')+'</div>';});
+    h+='</div>';
+  }
+  $('#main').innerHTML=h;
+}
+
+/* ---------------- 我的 ---------------- */
+function pageMe(){
+  const days=Object.keys(S.daily).sort();
+  const last14=Array.from({length:14},(_,i)=>shift(today(),i-13));
+  const logs=S.log;
+  const acc=logs.length?Math.round(logs.filter(l=>l.ok).length/logs.length*100):0;
+  /* 分类正确率 */
+  const cats=['calc','rule','geo','logic','bridge'];
+  const rate=cats.map(c=>{const L=logs.filter(l=>l.cat===c); return {c:c,n:L.length,p:L.length?Math.round(L.filter(l=>l.ok).length/L.length*100):0};});
+
+  let h='<div class="card"><h3>'+icl('chart',20,'#4F6EF7')+'我的数据</h3>'+
+    '<div class="grid3" style="margin-top:10px"><div class="stat"><b style="color:var(--gold)">'+S.points+'</b><span>总积分</span></div>'+
+    '<div class="stat"><b style="color:var(--warn)">'+S.streakDays+'</b><span>连续天数</span></div>'+
+    '<div class="stat"><b>'+acc+'%</b><span>总正确率</span></div></div>';
+  /* 热力图 */
+  h+='<div class="sep"></div><div class="muted" style="font-weight:700;margin-bottom:6px">最近 14 天打卡</div><div class="heat" style="grid-template-columns:repeat(14,1fr)">';
+  last14.forEach(d=>{
+    const r=S.daily[d]; const tot=r?Object.values(r).reduce((a,b)=>a+b,0):0;
+    const c=tot===0?'#EDF0F7':tot<5?'#C7D7FF':tot<12?'#8FA8FF':tot<20?'#4F6EF7':'#3550D8';
+    h+='<i style="background:'+c+'" title="'+d+'：'+tot+'"></i>';
+  });
+  h+='</div><div class="muted" style="font-size:11.5px;margin-top:5px">颜色越深，那天做得越多</div>';
+  /* 分类柱状（内联 SVG） */
+  h+='<div class="sep"></div><div class="muted" style="font-weight:700;margin-bottom:8px">各模块正确率</div>';
+  h+='<svg width="100%" viewBox="0 0 320 150" style="max-width:420px">';
+  rate.forEach((r,i)=>{
+    const x=18+i*60, hgt=Math.max(3,r.p*1.05), y=118-hgt;
+    const col=r.p>=80?'#16A34A':r.p>=60?'#4F6EF7':r.p>0?'#F97316':'#DDE3F0';
+    h+='<rect x="'+x+'" y="'+y+'" width="30" height="'+hgt+'" rx="5" fill="'+col+'"/>'+
+       '<text x="'+(x+15)+'" y="'+(y-5)+'" font-size="11" text-anchor="middle" fill="#6B7A99" font-weight="700">'+(r.n?r.p+'%':'-')+'</text>'+
+       '<text x="'+(x+15)+'" y="134" font-size="10.5" text-anchor="middle" fill="#6B7A99">'+CATNAME[r.c]+'</text>';
+  });
+  h+='<path d="M12 118h300" stroke="#E3E8F5" stroke-width="1.5"/></svg></div>';
+
+  /* 奖励商城 */
+  h+='<div class="card"><h3>'+icl('gift',20,'#F5A524')+'奖励商城　<span class="pill" style="background:#FFF6E3;color:#B45309">我有 '+S.points+' 分</span></h3>'+
+    '<p class="muted" style="margin:5px 0 0">兑换后需要家长在「家长中心」确认。</p>';
+  if(!S.rewards.length) h+='<div class="muted" style="padding:14px 0">家长还没设置奖励</div>';
+  S.rewards.forEach(r=>{
+    h+='<div class="rw"><div class="rn"><b>'+esc(r.name)+'</b></div><div class="rc">'+ic('star',15,'#F5A524')+r.cost+'</div>'+
+      '<button class="btn sm '+(S.points>=r.cost?'':'line')+'" '+(S.points<r.cost?'disabled':'')+' onclick="redeem(\''+r.id+'\')">兑换</button></div>';
+  });
+  const pend=S.redeems.filter(x=>x.status==='pending');
+  if(pend.length) h+='<div class="banner" style="margin-top:10px">'+icl('clock',18)+'有 '+pend.length+' 个兑换正在等家长确认</div>';
+  h+='</div>';
+  h+=dataCard();
+  $('#main').innerHTML=h;
+}
+function redeem(id){
+  const r=S.rewards.find(x=>x.id===id); if(!r||S.points<r.cost) return;
+  S.points-=r.cost;
+  S.redeems.push({id:'rd'+Date.now(),rid:id,name:r.name,cost:r.cost,at:today(),status:'pending'});
+  save(); toast('已提交兑换，等家长确认'); render();
+}
+
+/* ==========================================================
+   家长模式
+   ========================================================== */
+function renderParent(){
+  if(!PARENT_OK) return lockScreen();
+  if(PAGE==='ptask')   return pageTask();
+  if(PAGE==='preport') return pageReport();
+  if(PAGE==='pshop')   return pageShop();
+  pageParentHome();
+}
+function lockScreen(){
+  const isNew=!S.pin;
+  $('#main').innerHTML='<div class="card lock">'+
+    '<div style="width:66px;height:66px;border-radius:20px;background:var(--pri-l);display:flex;align-items:center;justify-content:center;margin:0 auto 14px">'+icl('lock',30,'#4F6EF7')+'</div>'+
+    '<h3>'+(isNew?'设置家长密码':'家长中心')+'</h3>'+
+    '<p class="muted">'+(isNew?'第一次进入，请设置 4 位数字密码（只存在本机）':'请输入 4 位家长密码')+'</p>'+
+    '<div class="pin"><input id="p0" maxlength="1" inputmode="numeric" type="password"><input id="p1" maxlength="1" inputmode="numeric" type="password"><input id="p2" maxlength="1" inputmode="numeric" type="password"><input id="p3" maxlength="1" inputmode="numeric" type="password"></div>'+
+    '<button class="btn block" onclick="tryPin()">'+(isNew?'设置并进入':'进入')+'</button>'+
+    (isNew?'':'<button class="btn line block" style="margin-top:10px" onclick="resetPin()">忘记密码？用备份重置</button>')+
+    '<p class="muted" style="margin-top:14px;font-size:12.5px">提示：这个密码只是防止孩子误触，<b>不是加密保护</b>，不要在这里存放任何敏感信息。</p></div>';
+  for(let i=0;i<4;i++){
+    const e=$('#p'+i);
+    e.oninput=()=>{ if(e.value&&i<3) $('#p'+(i+1)).focus(); };
+    e.onkeydown=ev=>{ if(ev.key==='Backspace'&&!e.value&&i>0) $('#p'+(i-1)).focus(); if(ev.key==='Enter') tryPin(); };
+  }
+  setTimeout(()=>$('#p0').focus(),100);
+}
+function tryPin(){
+  const v=[0,1,2,3].map(i=>$('#p'+i).value).join('');
+  if(v.length<4){ toast('请输入 4 位数字'); return; }
+  if(!S.pin){ S.pin=v; save(); PARENT_OK=true; toast('密码已设置'); render(); return; }
+  if(v===S.pin){ PARENT_OK=true; render(); } else { toast('密码不对'); [0,1,2,3].forEach(i=>$('#p'+i).value=''); $('#p0').focus(); }
+}
+function resetPin(){
+  if(confirm('重置密码会清除原密码（学习数据保留）。确定继续吗？')){ S.pin=''; save(); render(); }
+}
+
+function pageParentHome(){
+  const t=today();
+  const dueW=S.wrong.filter(w=>!w.fixed&&w.due<=t).length;
+  const overT=S.tasks.filter(x=>!x.done&&x.date<t).length;
+  const logs7=S.log.filter(l=>l.at>=shift(t,-6));
+  const acc7=logs7.length?Math.round(logs7.filter(l=>l.ok).length/logs7.length*100):0;
+  /* 薄弱点 */
+  const byTag={};
+  S.log.filter(l=>l.tag).forEach(l=>{ byTag[l.tag]=byTag[l.tag]||{n:0,w:0}; byTag[l.tag].n++; if(!l.ok) byTag[l.tag].w++; });
+  const weak=Object.entries(byTag).filter(([,v])=>v.w>0).sort((a,b)=>b[1].w-a[1].w).slice(0,4);
+
+  let h='<div class="card today"><h3>'+icl('clock',19,'#F97316')+'需要你关注</h3><div class="tlist">';
+  let any=false;
+  if(overT){ any=true; h+='<div class="titem over"><div class="ic">'+icl('star',19,'#E11D48')+'</div><div class="tx"><div class="t1">有 '+overT+' 个任务逾期未完成<span class="tag-over">逾期</span></div><div class="t2">已自动顺延到孩子的今日清单，不会消失</div></div><button class="btn sm bad" onclick="go(\'ptask\')">去看</button></div>'; }
+  if(dueW){ any=true; h+='<div class="titem"><div class="ic">'+icl('book',19,'#4F6EF7')+'</div><div class="tx"><div class="t1">'+dueW+' 道错题今天该复习</div><div class="t2">按 1/3/7 天间隔自动排的，孩子首页已提醒</div></div><button class="btn sm ghost" onclick="setMode(\'kid\')">看清单</button></div>'; }
+  if(weak.length){ any=true; h+='<div class="titem"><div class="ic">'+icl('chart',19,'#4F6EF7')+'</div><div class="tx"><div class="t1">薄弱点：'+weak.map(w=>esc(w[0])).join('、')+'</div><div class="t2">建议针对这几个点布置任务</div></div><button class="btn sm ghost" onclick="go(\'preport\')">看报告</button></div>'; }
+  const pend=S.redeems.filter(x=>x.status==='pending');
+  if(pend.length){ any=true; h+='<div class="titem"><div class="ic">'+icl('gift',19,'#F5A524')+'</div><div class="tx"><div class="t1">'+pend.length+' 个奖励等待确认</div><div class="t2">'+esc(pend.map(p=>p.name).join('、'))+'</div></div><button class="btn sm warn" onclick="go(\'pshop\')">去确认</button></div>'; }
+  if(!any) h+='<div class="allclear">'+icl('chk',24,'#16A34A')+'<div>一切正常，孩子节奏很好</div></div>';
+  h+='</div></div>';
+
+  h+='<div class="card"><h3>近 7 天概况</h3><div class="grid3" style="margin-top:10px">'+
+    '<div class="stat"><b>'+logs7.length+'</b><span>做题数</span></div>'+
+    '<div class="stat"><b style="color:'+(acc7>=75?'var(--ok)':'var(--warn)')+'">'+acc7+'%</b><span>正确率</span></div>'+
+    '<div class="stat"><b style="color:var(--warn)">'+S.streakDays+'</b><span>连续天数</span></div></div>'+
+    '<div class="banner" style="margin-top:12px">'+icl('bulb',18)+'<span>正确率长期低于 <b>60%</b> 说明题太难（孩子会放弃）；长期高于 <b>95%</b> 说明太简单（没有思维增量）。<b>75%~85% 是最佳区间</b>，可在下面调每日目标。</span></div></div>';
+
+  /* 每日目标设置 */
+  h+='<div class="card"><h3>'+icl('gear',19,'#6B7A99')+'每日目标（孩子首页按这个提醒）</h3>';
+  [['calc','速算题数'],['rule','找规律题数'],['geo','图形空间题数'],['logic','推理题数'],['bridge','先修桥题数']].forEach(([k,n])=>{
+    h+='<div class="field"><label>'+n+'</label><input type="number" min="0" max="60" value="'+S.goals[k]+'" onchange="S.goals[\''+k+'\']=Math.max(0,parseInt(this.value)||0);save();toast(\'已保存\')"></div>';
+  });
+  h+='<div class="field"><label>孩子昵称</label><input type="text" value="'+esc(S.kid)+'" onchange="S.kid=this.value||\'小朋友\';save()"></div>';
+  h+='<div class="btnrow" style="margin-top:14px"><button class="btn line" onclick="changePin()">修改家长密码</button></div></div>';
+  h+=dataCard();
+  $('#main').innerHTML=h;
+}
+function changePin(){
+  const v=prompt('输入新的 4 位数字密码：');
+  if(v&&/^\d{4}$/.test(v)){ S.pin=v; save(); toast('密码已更新'); } else if(v!==null) toast('必须是 4 位数字');
+}
+
+function pageTask(){
+  let h='<div class="card"><h3>'+icl('star',19,'#F5A524')+'布置任务</h3>'+
+    '<p class="muted" style="margin:4px 0 0">布置后会出现在孩子首页「今天要处理」最上面。<b>没做完的第二天会自动顺延并标红，不会消失。</b></p>'+
+    '<div class="field"><label>任务内容</label><input id="ntTitle" type="text" placeholder="例如：把展开图那类题重做一遍"></div>'+
+    '<div class="field"><label>关联模块</label><select id="ntCat"><option value="calc">每日速算</option><option value="rule">找规律</option><option value="geo">图形空间</option><option value="logic">推理闯关</option><option value="bridge">初中先修桥</option></select></div>'+
+    '<div class="grid2"><div class="field"><label>日期</label><input id="ntDate" type="date" value="'+today()+'"></div>'+
+    '<div class="field"><label>奖励积分</label><input id="ntPts" type="number" value="10" min="0" max="100"></div></div>'+
+    '<button class="btn block" style="margin-top:14px" onclick="addTask()">发布任务</button></div>';
+
+  const un=S.tasks.filter(x=>!x.done), dn=S.tasks.filter(x=>x.done);
+  h+='<div class="card"><h3>进行中（'+un.length+'）</h3>';
+  if(!un.length) h+='<div class="muted" style="padding:12px 0">暂无未完成任务</div>';
+  un.sort((a,b)=>a.date.localeCompare(b.date)).forEach(x=>{
+    const over=x.date<today();
+    h+='<div class="wrow'+(over?' due':'')+'"><div class="wt"><div class="a">'+esc(x.title)+'</div>'+
+      '<div class="b">'+CATNAME[x.cat]+' · '+x.date+(over?'　<span style="color:var(--bad);font-weight:700">已逾期</span>':'')+'　+'+x.pts+'分</div></div>'+
+      '<button class="btn sm ok" onclick="doneTask(\''+x.id+'\')">已完成</button>'+
+      '<button class="btn sm line" onclick="delTask(\''+x.id+'\')">删</button></div>';
+  });
+  h+='</div>';
+  if(dn.length){
+    h+='<div class="card"><h3>已完成（'+dn.length+'）</h3>';
+    dn.slice(-8).reverse().forEach(x=>h+='<div class="wrow" style="background:var(--ok-l);border-color:#BEE9CD"><div class="wt"><div class="a">'+esc(x.title)+'</div><div class="b">'+x.date+'</div></div>'+icl('chk',20,'#16A34A')+'</div>');
+    h+='</div>';
+  }
+  $('#main').innerHTML=h;
+}
+function addTask(){
+  const t=$('#ntTitle').value.trim(); if(!t){ toast('先写任务内容'); return; }
+  S.tasks.push({id:'t'+Date.now(),title:t,cat:$('#ntCat').value,date:$('#ntDate').value||today(),pts:parseInt($('#ntPts').value)||10,done:false});
+  save(); toast('已发布'); render();
+}
+function doneTask(id){ const x=S.tasks.find(y=>y.id===id); if(x){ x.done=true; S.points+=x.pts; save(); toast('+'+x.pts+' 分'); render(); } }
+function delTask(id){ if(confirm('删除这个任务？')){ S.tasks=S.tasks.filter(y=>y.id!==id); save(); render(); } }
+
+function pageReport(){
+  const byTag={};
+  S.log.filter(l=>l.tag).forEach(l=>{ byTag[l.tag]=byTag[l.tag]||{n:0,r:0,cat:l.cat}; byTag[l.tag].n++; if(l.ok) byTag[l.tag].r++; });
+  const rows=Object.entries(byTag).map(([k,v])=>({tag:k,n:v.n,p:Math.round(v.r/v.n*100),cat:v.cat})).sort((a,b)=>a.p-b.p);
+  const days=Array.from({length:14},(_,i)=>shift(today(),i-13));
+  const vals=days.map(d=>{const r=S.daily[d];return r?Object.values(r).reduce((a,b)=>a+b,0):0;});
+  const mx=Math.max(6,...vals);
+
+  let h='<div class="card"><h3>'+icl('chart',20,'#4F6EF7')+'学习报告</h3>'+
+    '<div class="muted" style="font-weight:700;margin:10px 0 6px">最近 14 天做题量</div>'+
+    '<svg width="100%" viewBox="0 0 320 130" style="max-width:520px">'+
+    '<path d="M28 108h284" stroke="#E3E8F5" stroke-width="1.4"/>'+
+    vals.map((v,i)=>{const x=32+i*20,hh=Math.max(2,v/mx*84),y=108-hh;
+      return '<rect x="'+x+'" y="'+y+'" width="13" height="'+hh+'" rx="3.5" fill="'+(v===0?'#E3E8F5':v>=12?'#4F6EF7':'#8FA8FF')+'"/>'+
+      (i%3===0?'<text x="'+(x+6)+'" y="122" font-size="8.5" text-anchor="middle" fill="#98A5BF">'+days[i].slice(5)+'</text>':'');}).join('')+
+    '<text x="6" y="30" font-size="9.5" fill="#98A5BF">'+mx+'</text><text x="6" y="112" font-size="9.5" fill="#98A5BF">0</text>'+
+    '</svg></div>';
+
+  h+='<div class="card"><h3>知识点掌握度（正确率从低到高）</h3>'+
+    '<p class="muted" style="margin:4px 0 10px">红色是真正的薄弱点，建议直接照着这个布置任务。</p>';
+  if(!rows.length) h+='<div class="muted" style="padding:12px 0">还没有足够数据，让孩子先做几组题</div>';
+  rows.forEach(r=>{
+    const col=r.p>=80?'#16A34A':r.p>=60?'#F97316':'#E11D48';
+    h+='<div style="margin-top:11px"><div style="display:flex;font-size:14px;font-weight:600"><span>'+esc(r.tag)+'</span>'+
+      '<span style="margin-left:auto;color:'+col+';font-weight:800">'+r.p+'%</span><span class="muted" style="margin-left:8px;font-size:12px">'+r.n+'题</span></div>'+
+      '<div class="bar" style="height:8px;background:#EEF1F8;border-radius:99px;overflow:hidden;margin-top:4px"><i style="display:block;height:100%;width:'+r.p+'%;background:'+col+';border-radius:99px"></i></div></div>';
+  });
+  h+='</div>';
+
+  /* 建议 */
+  const worst=rows.filter(r=>r.p<70).slice(0,3);
+  h+='<div class="card"><h3>'+icl('bulb',19,'#F5A524')+'给家长的建议</h3><div style="font-size:14.5px;line-height:1.8;margin-top:6px">';
+  if(worst.length) h+='<p style="margin:0 0 8px">① 优先攻克：<b style="color:var(--bad)">'+worst.map(w=>esc(w.tag)).join('、')+'</b>。方法是<b>先看完整讲解里的图解，再做同类变式题</b>，不要重复刷已经会的。</p>';
+  h+='<p style="margin:0 0 8px">② <b>不要盯着"做了多少题"，要看"讲解读没读"</b>。这个工作台每道错题都配了图解和口诀，读懂一道胜过刷十道。</p>'+
+     '<p style="margin:0 0 8px">③ 孩子卡住时，鼓励他先点<b>提示①</b>而不是直接看答案 —— 提示是给方向，答案是给结果，前者才长脑子。</p>'+
+     '<p style="margin:0">④ 暑假衔接建议节奏：<b>每天速算 10 分钟 + 思维题 3~4 道 + 每周走 1~2 座先修桥</b>，比长时间刷题有效得多。</p></div></div>';
+  $('#main').innerHTML=h;
+}
+
+function pageShop(){
+  let h='<div class="card"><h3>'+icl('gift',19,'#F5A524')+'设置奖励</h3>'+
+    '<p class="muted" style="margin:4px 0 0">奖励要"孩子真的想要"才有用。建议 1 个小奖（约 3 天可得）+ 1 个大奖（约 2 周）。</p>'+
+    '<div class="grid2"><div class="field"><label>奖励名称</label><input id="rwName" type="text" placeholder="例如：周末去游泳"></div>'+
+    '<div class="field"><label>需要积分</label><input id="rwCost" type="number" value="100" min="10" max="9999"></div></div>'+
+    '<button class="btn block" style="margin-top:12px" onclick="addRw()">添加奖励</button></div>';
+
+  h+='<div class="card"><h3>奖励清单</h3>';
+  if(!S.rewards.length) h+='<div class="muted" style="padding:12px 0">还没有奖励</div>';
+  S.rewards.forEach(r=>h+='<div class="rw"><div class="rn"><b>'+esc(r.name)+'</b></div><div class="rc">'+ic('star',15,'#F5A524')+r.cost+'</div><button class="btn sm line" onclick="delRw(\''+r.id+'\')">删</button></div>');
+  h+='</div>';
+
+  const pend=S.redeems.filter(x=>x.status==='pending'), ok=S.redeems.filter(x=>x.status==='ok');
+  h+='<div class="card"><h3>待确认兑换（'+pend.length+'）</h3>';
+  if(!pend.length) h+='<div class="muted" style="padding:12px 0">暂无</div>';
+  pend.forEach(p=>h+='<div class="wrow due"><div class="wt"><div class="a">'+esc(p.name)+'</div><div class="b">'+p.at+' 兑换 · 花了 '+p.cost+' 分</div></div>'+
+    '<button class="btn sm ok" onclick="okRedeem(\''+p.id+'\')">已兑现</button><button class="btn sm line" onclick="noRedeem(\''+p.id+'\')">退回</button></div>');
+  h+='</div>';
+  if(ok.length){ h+='<div class="card"><h3>已兑现（'+ok.length+'）</h3>';
+    ok.slice(-6).reverse().forEach(p=>h+='<div class="wrow" style="background:var(--ok-l);border-color:#BEE9CD"><div class="wt"><div class="a">'+esc(p.name)+'</div><div class="b">'+p.at+'</div></div>'+icl('chk',20,'#16A34A')+'</div>');
+    h+='</div>'; }
+  $('#main').innerHTML=h;
+}
+function addRw(){
+  const n=$('#rwName').value.trim(); if(!n){ toast('先写奖励名称'); return; }
+  S.rewards.push({id:'w'+Date.now(),name:n,cost:parseInt($('#rwCost').value)||100});
+  save(); toast('已添加'); render();
+}
+function delRw(id){ if(confirm('删除这个奖励？')){ S.rewards=S.rewards.filter(r=>r.id!==id); save(); render(); } }
+function okRedeem(id){ const p=S.redeems.find(x=>x.id===id); if(p){ p.status='ok'; save(); toast('已标记兑现'); render(); } }
+function noRedeem(id){ const p=S.redeems.find(x=>x.id===id); if(p){ p.status='no'; S.points+=p.cost; save(); toast('积分已退回'); render(); } }
+
+/* ==========================================================
+   备份 · 导入 · 清空
+   ========================================================== */
+function exportJSON(){
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='数学思维台备份_'+today()+'.json';
+  a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  S.backupTip=Math.floor((S.log.length+S.wrong.length)/30); save();
+  toast('备份已导出，请妥善保存');
+}
+function importJSON(el){
+  const f=el.files&&el.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(r.result);
+      if(typeof d!=='object'||d===null) throw 0;
+      if(!confirm('导入将覆盖当前全部数据（题目记录 '+(d.log?d.log.length:0)+' 条、错题 '+(d.wrong?d.wrong.length:0)+' 条）。确定继续吗？')) return;
+      S=Object.assign(DEF(),d); save(); PARENT_OK=false; toast('导入成功'); render();
+    }catch(e){ toast('文件格式不对，请选择本工作台导出的 JSON'); }
+    el.value='';
+  };
+  r.readAsText(f);
+}
+function clearAll(){
+  if(!confirm('注意：这会删除全部学习记录、错题本、积分和任务，且无法撤销。\n\n建议先点「导出 JSON 备份」。\n\n确定要清空吗？')) return;
+  if(!confirm('再确认一次：真的要清空所有数据吗？')) return;
+  localStorage.removeItem(KEY); seed(); save(); PARENT_OK=false; MODE='kid'; PAGE='home';
+  $('#tabKid').className='on'; $('#tabPar').className='';
+  toast('已清空并恢复示例数据'); render();
+}
+
+/* ---------------- 启动 ---------------- */
+load(); render();
+</script>
+</body>
+</html>
